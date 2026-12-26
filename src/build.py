@@ -1,0 +1,147 @@
+"""Builds guides.10boot.com into ../site from the Markdown files in ../guides.
+    python3 src/build.py            the public site
+    python3 src/build.py --drafts   also builds guides marked "draft: true", for a preview
+A guide marked "placeholder: true" is on the site, but search engines are asked to skip it.
+Needs: pip install -r requirements.txt
+Every guide is checked first. If one breaks the format, the build stops and says what to fix."""
+import datetime, glob, json, os, re, shutil, struct, sys
+from html import escape as h
+import markdown, yaml
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+SITE, OUT = 'https://guides.10boot.com', '../site'
+MAIN, CLAN = 'https://10boot.com/', 'https://bootcamp.10boot.com/'
+DISCORD, YT = 'https://discord.com/invite/3hx3jBcs7Z', 'https://www.youtube.com/@10boot'
+NAME = '10Boot Guides'
+# address: (menu name, page heading, description, sections every guide must have, in this order)
+CATEGORIES = {
+    'bosses': ('Bosses', 'OSRS boss guides', 'Simple Old School RuneScape boss guides for beginner and mid-level players: gear, prayers, phases and loot.',
+               ['Before you go', 'Gear', 'Getting there', 'The fight', 'Loot', 'Common questions']),
+    'raids': ('Raids', 'OSRS raid guides', 'Old School RuneScape raid guides for learners: what to bring, each room in order, and the mistakes to avoid.',
+              ['Before you go', 'Gear', 'Getting there', 'Room by room', 'Loot', 'Common questions']),
+    'gear': ('Gear', 'OSRS gear guides', 'What to upgrade next in Old School RuneScape, in an order that makes sense on a normal budget.', ['Common questions']),
+    'basics': ('Basics', 'Learn OSRS PvM', 'The basics of Old School RuneScape PvM, explained simply: prayers, movement, switching and more.', ['Common questions']),
+}
+MAX_WORDS = 1500   # past this a guide is an information dump. Split it in two.
+SEARCH_FROM = 6    # the home page shows a search box once there are this many guides
+day = lambda d: f'{d.day} {d:%B %Y}'
+
+def png(name, scale=2, alt=''):
+    with open(f'icons/{name}.png', 'rb') as f: w, t = struct.unpack('>II', f.read(24)[16:])
+    return f'<img class="ic" src="/icons/{name}.png" width="{w * scale}" height="{t * scale}" alt="{h(alt)}">'
+
+def read(path):
+    """One guide as a dict, or a list of what is wrong with it."""
+    slug, text, bad = os.path.basename(path)[:-3], open(path, encoding='utf-8').read(), []
+    parts = text.split('---\n', 2)
+    if len(parts) < 3 or parts[0]: return None, ['the settings between the two --- lines are missing']
+    g, body = yaml.safe_load(parts[1]), parts[2]
+    missing = [k for k in ('title', 'seo_title', 'description', 'category', 'updated', 'icon', 'intro', 'glance', 'short', 'sources') if not g.get(k) and not (k == 'sources' and g.get('placeholder'))]
+    if missing: return None, ['missing settings: ' + ', '.join(missing)]
+    if not re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', slug) or slug in CATEGORIES: bad.append('the file name must be lowercase words joined by dashes, and not a category name')
+    if g['category'] not in CATEGORIES: return None, bad + ['category must be one of: ' + ', '.join(CATEGORIES)]
+    if len(g['seo_title']) > 60: bad.append(f"seo_title is {len(g['seo_title'])} characters, the limit is 60")
+    if not 70 <= len(g['description']) <= 170: bad.append(f"description is {len(g['description'])} characters, aim for 70 to 170")
+    if type(g['updated']) is not datetime.date: bad.append('updated must be a date like 2026-12-26')
+    if not 4 <= len(g['glance']) <= 9: bad.append('glance needs 4 to 9 facts')
+    if not 3 <= len(g['short']) <= 5: bad.append('short needs 3 to 5 points')
+    if g.get('video') and not all(g['video'].get(k) for k in ('id', 'title', 'date')): bad.append('video needs an id, title and date')
+    heads, want = re.findall(r'^## (.+?)\s*$', body, re.M), CATEGORIES[g['category']][3]
+    if [x for x in heads if x in want] != want: bad.append('it needs these ## sections, in this order: ' + ', '.join(want))
+    if len(heads) > 9: bad.append(f'{len(heads)} sections is too many to scan, the limit is 9')
+    if re.search(r'^# ', body, re.M): bad.append('use ## and ### for headings, the title already is the main heading')
+    words = len(re.sub(r'[|#*\-]+|\{icon:\w+\}', ' ', body).split())
+    if words > MAX_WORDS: bad.append(f'{words} words, the limit is {MAX_WORDS}. Cut it down or split it')
+    for i in set(re.findall(r'\{icon:(\w+)\}', body) + [g['icon']]):
+        if not os.path.exists(f'icons/{i}.png'): bad.append(f'no icon called {i}. Run: python3 src/add_icon.py {i}')
+    if bad: return None, bad
+    md = markdown.Markdown(extensions=['tables', 'toc', 'sane_lists'], extension_configs={'toc': {'toc_depth': '2-3'}})
+    html = md.convert(re.sub(r'\{icon:(\w+)\}', lambda m: png(m[1], 1), body))
+    html = html.replace('<table>', '<div class="tbl"><table>').replace('</table>', '</table></div>').replace('<th>', '<th scope="col">')
+    return dict(g, slug=slug, url=f'/{slug}/', html=html, toc=md.toc_tokens, body=body), []
+
+inline = lambda s: re.sub(r'^<p>|</p>$', '', markdown.markdown(s))
+btn = lambda text, url, cls='': f'<a class="btn rs {cls}" href="{url}">{text}</a>'
+
+guides, errors = [], []
+for path in sorted(glob.glob('../guides/*.md')):
+    if os.path.basename(path).startswith('_'): continue
+    g, bad = read(path)
+    errors += [f'{os.path.basename(path)}: {b}' for b in bad]
+    if g and (not g.get('draft') or '--drafts' in sys.argv): guides.append(g)
+slugs = {g['slug'] for g in guides}
+for g in guides:  # links between guides are written [Scurrius](/scurrius/)
+    for link in re.findall(r'\]\(/([^)#]*?)/?(?:#[^)]*)?\)', g['body']):
+        if link not in slugs | set(CATEGORIES): errors.append(f"{g['slug']}.md: links to /{link}/, which isn't published")
+if errors: sys.exit('Not built. Please fix:\n- ' + '\n- '.join(errors))
+guides.sort(key=lambda g: (g['updated'], g['slug']), reverse=True)
+groups = {c: [g for g in guides if g['category'] == c] for c in CATEGORIES}
+groups = {c: gs for c, gs in groups.items() if gs}
+shutil.rmtree(OUT, ignore_errors=True); shutil.copytree('assets', OUT + '/assets'); shutil.copytree('icons', OUT + '/icons')
+urls = []
+
+def write(path, title, desc, body, index=True, data=None, updated=None, kind='website', here=None):
+    nav = ''.join(f'<li><a class="rs" href="/{c}/"{" aria-current=page" if c == here else ""}>{CATEGORIES[c][0]}</a></li>' for c in groups)
+    nav += f'<li><a class="rs" href="{MAIN}">Back to 10Boot</a></li><li><a class="rs" href="{CLAN}">Join the Community</a></li>'
+    html = f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>{h(title)}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{h(desc)}">
+<link rel="icon" href="/assets/favicon.png" type="image/png"><meta name="theme-color" content="#3a3329">
+{f'<link rel="canonical" href="{SITE}{path}">' if index else '<meta name="robots" content="noindex">'}
+<meta property="og:type" content="{kind}"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{h(title)}"><meta property="og:description" content="{h(desc)}">
+<meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/assets/social.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/bold12.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/guides.css"><script src="/assets/guides.js" defer></script>
+{''.join('<script type="application/ld+json">' + json.dumps(d).replace('</', '<\\/') + '</script>' for d in data or [])}
+<script>window.goatcounter={{path:p=>location.host+p}}</script><script data-goatcounter="https://10boot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in"><a href="/"><img class="me" src="/assets/avatar.webp" width="40" height="40" alt=""><b class="rs">{NAME}</b></a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button><nav id="nav" aria-label="Main"><ul>{nav}</ul></nav></div></header>
+<main id="main">{body}</main>
+<footer><div class="in"><p><a href="{MAIN}">10boot.com</a> &nbsp; <a href="{CLAN}">Bootcamp clan</a> &nbsp; <a href="{YT}">YouTube</a> &nbsp; <a href="{DISCORD}">Discord</a></p>
+<p>This is a fan-made site. Old School RuneScape and its item icons belong to Jagex, which does not run or endorse this site. Icons come from the OSRS Wiki through <a href="https://github.com/Dava96/osrs-icons">osrs-icons</a> (CC BY-NC-SA 3.0). Fonts are built from <a href="https://github.com/RuneStar/fonts">RuneStar fonts</a> (CC0).</p></div></footer></body></html>'''
+    f = OUT + (path + 'index.html' if path.endswith('/') else path)
+    os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf-8').write(html)
+    if index: urls.append((path, updated))
+
+ready = lambda g: not g.get('draft') and not g.get('placeholder')
+def card(g):
+    return f'<li><a class="cell" href="{g["url"]}">{png(g["icon"])}<span><b class="rs">{h(g["title"])}</b><span>{h(g["description"])}</span></span></a></li>'
+def crumbs(*trail):
+    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': n, 'item': SITE + u} for i, (n, u) in enumerate(trail, 1)]}
+PERSON = {'@type': 'Person', 'name': '10Boot', 'url': MAIN, 'sameAs': [YT]}
+
+for g in guides:
+    cat, v = CATEGORIES[g['category']][0], g.get('video')
+    glance = ''.join(f'<div><dt>{h(str(k))}</dt><dd>{inline(str(x))}</dd></div>' for k, x in g['glance'].items())
+    toc = ''.join(f'<li><a href="#{t["id"]}">{t["name"]}</a>' + ('<ul>' + ''.join(f'<li><a href="#{c["id"]}">{c["name"]}</a></li>' for c in t['children']) + '</ul>' if t['children'] and t['name'] != 'Common questions' else '') + '</li>' for t in g['toc'])
+    if v: toc += '<li><a href="#video">Watch the video</a></li>'
+    video = f'''<h2 id="video">Watch the video</h2><a class="video" href="https://www.youtube.com/watch?v={v['id']}" data-embed="https://www.youtube-nocookie.com/embed/{v['id']}?autoplay=1" data-title="{h(v['title'])}" aria-label="Play {h(v['title'])}"><img src="https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg" alt="" loading="lazy"><span class="play rs">Play</span></a><p class="small">{h(v['title'])}</p>''' if v else ''
+    sources = ' Sources: ' + ', '.join(f'<a href="{h(u)}">{h(n)}</a>' for n, u in g['sources'].items()) + '.' if g.get('sources') else ''
+    more = [x for x in groups[g['category']] if x is not g][:4]
+    article = {'@context': 'https://schema.org', '@type': 'Article', 'headline': g['seo_title'], 'description': g['description'], 'dateModified': str(g['updated']), 'image': SITE + '/assets/social.png', 'author': PERSON, 'publisher': PERSON, 'mainEntityOfPage': SITE + g['url']}
+    data = [article, crumbs(('Guides', '/'), (cat, f"/{g['category']}/"), (g['title'], g['url']))]
+    if v: data.append({'@context': 'https://schema.org', '@type': 'VideoObject', 'name': v['title'], 'description': g['description'], 'thumbnailUrl': f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", 'uploadDate': str(v['date']), 'embedUrl': f"https://www.youtube.com/embed/{v['id']}"})
+    write(g['url'], g['seo_title'], g['description'], f'''<div class="in guide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Guides</a> / <a href="/{g['category']}/">{cat}</a> / <span aria-current="page">{h(g['title'])}</span></nav>
+<details class="panel toc" open><summary class="rs">Contents</summary><ul>{toc}</ul></details><script>if(innerWidth<1000)document.querySelector('.toc').open=false</script>
+<article class="scroll-panel"><h1>{h(g['title'])}</h1>
+<aside class="panel glance" aria-label="At a glance"><div class="pic">{png(g['icon'], 3)}</div><dl>{glance}</dl></aside>
+<p class="lede">{inline(g['intro'])}</p>
+<section class="short"><h2>The short version</h2><ul>{''.join(f'<li>{inline(s)}</li>' for s in g['short'])}</ul></section>
+{g['html']}{video}
+<p class="small src">Updated <time datetime="{g['updated']}">{day(g['updated'])}</time>.{sources}</p></article>
+<div class="after"><section class="panel stuck"><div><h2>Still stuck?</h2><p>Open a Get Help ticket in our Discord and someone will teach you 1-on-1, for free.</p></div>{btn('Join our Discord', DISCORD)}</section>
+{f'<section class="panel"><h2 class="title">More {cat.lower()}</h2><ul class="cards">{"".join(map(card, more))}</ul></section>' if more else ''}</div></div>''',
+          index=ready(g), data=data if ready(g) else None, updated=g['updated'], kind='article', here=g['category'])
+
+for c, gs in groups.items():
+    name, head, desc, _ = CATEGORIES[c]
+    write(f'/{c}/', f'{head} - {NAME}', desc, f'<div class="in"><h1 class="big">{head}</h1><section class="panel"><ul class="cards">{"".join(map(card, gs))}</ul></section></div>',
+          index=len([g for g in gs if ready(g)]) > 2, data=[crumbs(('Guides', '/'), (name, f'/{c}/'))], updated=gs[0]['updated'], here=c)  # pages with one or two links aren't worth showing Google yet
+
+search = '<label class="search"><span class="rs">Search guides</span><input type="search" id="q" autocomplete="off"></label><p id="none" hidden>No guide matches that yet.</p>' if len(guides) >= SEARCH_FROM else ''
+write('/', 'OSRS Guides - 10Boot', 'OSRS guides by 10Boot. Just the basics to get you bossing. No extra sweatiness.', f'''<div class="hero"><div class="in"><h1 class="big">OSRS Guides.</h1><p>Just the basics to get you bossing. No extra sweatiness.</p></div></div>
+<div class="in">{search}{''.join(f'<section class="panel"><h2 class="title">{CATEGORIES[c][0]}</h2><ul class="cards">{"".join(map(card, gs))}</ul></section>' for c, gs in groups.items())}</div>''',
+      data=[{'@context': 'https://schema.org', '@type': 'WebSite', 'name': NAME, 'url': SITE + '/', 'publisher': PERSON}], updated=guides[0]['updated'] if guides else None)
+write('/404.html', f'Page not found - {NAME}', 'That page does not exist.', f'<div class="in"><h1 class="big">Nothing interesting happens.</h1><p class="lede">That guide isn’t here.</p>{btn("See all guides", "/")}</div>', index=False)
+open(OUT + '/robots.txt', 'w').write(f'User-agent: *\nDisallow:\nSitemap: {SITE}/sitemap.xml\n')
+open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc>{f"<lastmod>{d}</lastmod>" if d else ""}</url>' for u, d in urls) + '</urlset>\n')
+print(f'Built {len(guides)} guide(s):', ', '.join(SITE + g['url'] for g in guides))
