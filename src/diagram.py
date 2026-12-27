@@ -112,8 +112,10 @@ def frame(d, n, boss, player, landed, part=0):
             k = (n + part - s['start']) / (s['end'] - s['start'])
             a, b = ((boss[0] + size / 2) * TILE, TOP + (boss[1] + size - .5) * TILE), ((player[0] + .5) * TILE, TOP + (player[1] + .5) * TILE)
             projectile(draw, s['what'], a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, int(part * FLIGHT_STEPS) % 2)
-        elif n == s['end']:             # the blue 0 of a blocked hit
-            x, y = box(*player)[:2]; draw.ellipse((x + 8, y + 8, x + 39, y + 39), (32, 84, 176), INK, 2); label(draw, (x + 24, y + 22), '0', WHITE, 'mm')
+        elif n == s['end']:             # the game's own 0 hitsplat, for a blocked hit
+            x, y = box(*player)[:2]
+            splat = Image.open(os.path.join(here, 'icons/hitsplat0.png')).convert('RGBA'); splat = splat.resize((splat.width * 2, splat.height * 2), Image.NEAREST)
+            im.paste(splat, (x + (TILE - splat.width) // 2, y + (TILE - splat.height) // 2), splat)
     if d['side']: sidebar(im, draw, w * TILE, h * TILE, step['pray'], n and step['pray'] != d['steps'][n - 1]['pray'])
     if step.get('say'):
         x, y = box(*boss, size)[:2]; label(draw, (x + size * TILE // 2, y + 24), step['say'], YELLOW, 'mm')
