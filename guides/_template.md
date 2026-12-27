@@ -16,6 +16,7 @@ video:   # leave out if there isn't one
   id: YouTube video id
   title: Title of the video
   date: 2026-01-01
+next: [scurrius]   # the guides under Try This Next. Leave out for the first four in the category
 sources:   # every number in the guide comes from one of these. Not shown on the site
   Page name: https://example.com
 # placeholder: true   # on the site with stand-in text, but hidden from Google. Remove it once the real text is in
