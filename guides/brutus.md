@@ -20,7 +20,7 @@ short:
   - Do **The Ides of Milk** first. It's the only thing you need.
   - Use Melee, Ranged or Magic, and bring **as much food as you can fit**.
   - "**Snort:** step back one tile. Wait for the puff of smoke, then click back on the boss."
-  - "**Growl:** he's about to charge. Run three tiles out of the way, to the side."
+  - "**Growl:** he's about to charge. Run two tiles out of the way, to the side."
   - Got 43 Prayer? **Protect from Melee** blocks his normal attacks, but not those two.
 video:
   id: 2GuzM_7hUZY
@@ -80,7 +80,7 @@ You'll be avoiding most of the damage here by using movement.
 |---|---|---|
 | Normal attack | 3 | {icon:protectFromMelee} Eat through it, or use Protect from Melee |
 | Snort (ground slam) | 19 | Step back one tile |
-| Growl (charge) | 19 | Run three tiles to the side |
+| Growl (charge) | 19 | Run two tiles to the side |
 
 ### Normal attacks
 
@@ -115,18 +115,18 @@ You'll avoid all damage if you do this right.
 
 ### The growl: sidestep
 
-He's going to charge directly at you. Run **three tiles out of the way**, to the side.
+He's going to charge directly at you. Run **two tiles out of the way**, to the side.
 
 ```mechanic
 name: growl
-alt: Brutus growls at tick 0. The player runs three tiles to the side, Brutus charges four tiles forward at tick 3 and misses, then the player attacks again.
-grid: [8, 7]
+alt: Brutus growls at tick 0. The player runs two tiles to the side, Brutus charges four tiles forward at tick 3 and misses, then the player attacks again.
+grid: [7, 7]
 boss: {icon: beef, size: 3, at: [2, 0]}
 player: [3, 3]
 ticks:
   - {text: He growls, say: "*growls*", warn: [[2, 3], [3, 3], [4, 3], [2, 4], [3, 4], [4, 4], [2, 5], [3, 5], [4, 5], [2, 6], [3, 6], [4, 6]]}
-  - {text: Run to the side, player: [5, 3], warn: [[2, 3], [3, 3], [4, 3], [2, 4], [3, 4], [4, 4], [2, 5], [3, 5], [4, 5], [2, 6], [3, 6], [4, 6]]}
-  - {text: Three tiles is safe, player: [6, 3], warn: [[2, 3], [3, 3], [4, 3], [2, 4], [3, 4], [4, 4], [2, 5], [3, 5], [4, 5], [2, 6], [3, 6], [4, 6]]}
+  - {text: Run two tiles, player: [5, 3], warn: [[2, 3], [3, 3], [4, 3], [2, 4], [3, 4], [4, 4], [2, 5], [3, 5], [4, 5], [2, 6], [3, 6], [4, 6]]}
+  - {text: Wait, warn: [[2, 3], [3, 3], [4, 3], [2, 4], [3, 4], [4, 4], [2, 5], [3, 5], [4, 5], [2, 6], [3, 6], [4, 6]]}
   - {text: He charges past, boss: [2, 4], hit: [[2, 3], [3, 3], [4, 3], [2, 4], [3, 4], [4, 4], [2, 5], [3, 5], [4, 5], [2, 6], [3, 6], [4, 6]]}
   - {text: Click back on him, player: [5, 4]}
 ```
