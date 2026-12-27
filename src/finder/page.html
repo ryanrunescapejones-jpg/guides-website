@@ -1,0 +1,18 @@
+<div class="in finder">
+  <div class="top"><h1 class="big">What do I need to learn next?</h1>
+  <p class="lede">Enter your username to see your PvM skills and the bosses to try next.</p>
+  <p class="sub wip">This is currently a work in progress, and will become more useful as guides are added to the site.</p></div>
+  <div class="panel"><form class="ask" id="form">
+    <div class="who"><label for="name">OSRS username<input id="name" maxlength="12" autocomplete="off" spellcheck="false" required></label><button class="btn rs" id="go">Look up</button></div>
+    <div class="msg" id="msg" role="status"></div>
+  </form></div>
+  <div id="out" hidden>
+    <section><h2 id="who"></h2><p class="sub" id="where"></p></section>
+    <section class="panel"><h2 class="title">PvM skills</h2><div class="explain"><p>Every boss tests some mix of these six skills. Get better at them and each new boss gets easier to learn.</p><p>100% doesn't mean you can do everything in the game. Combat achievements, for example, take their own practice. It means you've got a good enough grasp of the core skills to get started with any boss or raid.</p></div><ul class="skills" id="skills"></ul></section>
+    <section id="keep"><h2>Keep practising these</h2><div class="picks" id="practice"></div></section>
+    <section><h2>Try these next</h2><p class="sub" id="early"></p><div class="picks" id="picks"></div></section>
+    <details class="all panel"><summary class="rs">Is something wrong? Tick your bosses yourself</summary>
+      <p>Low kill counts don't always show on the hiscores. Your ticks are remembered on this device.</p><div class="ticks" id="ticks"></div></details>
+  </div>
+  <p class="small sub credit">Kill counts and levels from <a href="https://wiseoldman.net/">Wise Old Man</a>. Suggested levels from the <a href="https://oldschool.runescape.wiki/w/Guide:Bossing_Ladder">OSRS Wiki</a>.</p>
+</div>

@@ -13,6 +13,7 @@ SITE, OUT = 'https://guides.10boot.com', '../site'
 MAIN, CLAN = 'https://10boot.com/', 'https://bootcamp.10boot.com/'
 DISCORD, YT = 'https://discord.com/invite/3hx3jBcs7Z', 'https://www.youtube.com/@10boot'
 NAME = '10Boot Guides'
+FINDER = '/boss-finder/'
 # address: (menu name, page heading, description, sections every guide must have, in this order)
 CATEGORIES = {
     'bosses': ('Bosses', 'OSRS boss guides', 'Simple Old School RuneScape boss guides for beginner and mid-level players: gear, prayers, phases and loot.',
@@ -38,7 +39,7 @@ def read(path):
     g, body = yaml.safe_load(parts[1]), parts[2]
     missing = [k for k in ('title', 'seo_title', 'description', 'category', 'updated', 'icon', 'intro', 'glance', 'short', 'sources') if not g.get(k) and not (k == 'sources' and g.get('placeholder'))]
     if missing: return None, ['missing settings: ' + ', '.join(missing)]
-    if not re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', slug) or slug in CATEGORIES: bad.append('the file name must be lowercase words joined by dashes, and not a category name')
+    if not re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', slug) or slug in CATEGORIES or slug == FINDER.strip('/'): bad.append('the file name must be lowercase words joined by dashes, and not a category name or boss-finder')
     if g['category'] not in CATEGORIES: return None, bad + ['category must be one of: ' + ', '.join(CATEGORIES)]
     if len(g['seo_title']) > 60: bad.append(f"seo_title is {len(g['seo_title'])} characters, the limit is 60")
     if not 70 <= len(g['description']) <= 170: bad.append(f"description is {len(g['description'])} characters, aim for 70 to 170")
@@ -81,7 +82,7 @@ for path in sorted(glob.glob('../guides/*.md')):
 slugs = {g['slug'] for g in guides}
 for g in guides:  # links between guides are written [Scurrius](/scurrius/)
     for link in re.findall(r'\]\(/([^)#]*?)/?(?:#[^)]*)?\)', g['body']):
-        if link not in slugs | set(CATEGORIES): errors.append(f"{g['slug']}.md: links to /{link}/, which isn't published")
+        if link not in slugs | set(CATEGORIES) | {FINDER.strip('/')}: errors.append(f"{g['slug']}.md: links to /{link}/, which isn't published")
 if errors: sys.exit('Not built. Please fix:\n- ' + '\n- '.join(errors))
 guides.sort(key=lambda g: (g['updated'], g['slug']), reverse=True)
 groups = {c: [g for g in guides if g['category'] == c] for c in CATEGORIES}
@@ -91,8 +92,9 @@ for g in guides:
     for d in g['diagrams']: diagram.render(d, f"{OUT}/diagrams/{g['slug']}-{d['name']}")
 urls = []
 
-def write(path, title, desc, body, index=True, data=None, updated=None, kind='website', here=None):
+def write(path, title, desc, body, index=True, data=None, updated=None, kind='website', here=None, head=''):
     nav = ''.join(f'<li><a class="rs" href="/{c}/"{" aria-current=page" if c == here else ""}>{CATEGORIES[c][0]}</a></li>' for c in groups)
+    nav += f'<li><a class="rs" href="{FINDER}"{" aria-current=page" if path == FINDER else ""}>Boss Finder</a></li>'
     nav += f'<li><a class="rs" href="{MAIN}">Back to 10Boot</a></li><li><a class="rs" href="{CLAN}">Join the Community</a></li>'
     html = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{h(title)}</title>
@@ -101,7 +103,7 @@ def write(path, title, desc, body, index=True, data=None, updated=None, kind='we
 {f'<link rel="canonical" href="{SITE}{path}">' if index else '<meta name="robots" content="noindex">'}
 <meta property="og:type" content="{kind}"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{h(title)}"><meta property="og:description" content="{h(desc)}">
 <meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/assets/social.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/assets/bold12.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/guides.css"><script src="/assets/guides.js" defer></script>
+<link rel="preload" href="/assets/bold12.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/guides.css"><script src="/assets/guides.js" defer></script>{head}
 {''.join('<script type="application/ld+json">' + json.dumps(d).replace('</', '<\\/') + '</script>' for d in data or [])}
 <script>window.goatcounter={{path:p=>location.host+p}}</script><script data-goatcounter="https://10boot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -148,9 +150,18 @@ for c, gs in groups.items():
     write(f'/{c}/', f'{head} - {NAME}', desc, f'<div class="in"><h1 class="big">{head}</h1><section class="panel"><ul class="cards">{"".join(map(card, gs))}</ul></section></div>',
           index=len([g for g in gs if ready(g)]) > 2, data=[crumbs(('Guides', '/'), (name, f'/{c}/'))], updated=gs[0]['updated'], here=c)  # pages with one or two links aren't worth showing Google yet
 
+# the boss finder: its files are in src/finder, and it links to a boss's guide as soon as that guide is on the site
+part = lambda name: open(f'finder/{name}', encoding='utf-8').read()
+FINDER_TEXT = 'Enter your username to see your PvM skills and the bosses to try next.'
+write(FINDER, f'OSRS Boss Finder - {NAME}', FINDER_TEXT, part('page.html'), data=[crumbs(('Guides', '/'), ('Boss Finder', FINDER))],
+      head=f'<link rel="stylesheet" href="{FINDER}finder.css"><script type="module" src="{FINDER}finder.js"></script>')
+shutil.copytree('finder/sprites', OUT + FINDER + 'sprites'); shutil.copy('finder/finder.css', OUT + FINDER)
+open(OUT + FINDER + 'finder.js', 'w', encoding='utf-8').write('const PUBLISHED = ' + json.dumps([g['slug'] for g in guides if ready(g)]) + ';\n' + part('bosses.js') + part('pick.js') + part('app.js'))
+
 search = '<label class="search"><span class="rs">Search guides</span><input type="search" id="q" autocomplete="off"></label><p id="none" hidden>No guide matches that yet.</p>' if len(guides) >= SEARCH_FROM else ''
 write('/', 'OSRS Guides - 10Boot', 'OSRS guides by 10Boot. Just the basics to get you bossing. No extra sweatiness.', f'''<div class="hero"><div class="in"><h1 class="big">OSRS Guides.</h1><p>Just the basics to get you bossing. No extra sweatiness.</p></div></div>
-<div class="in">{search}{''.join(f'<section class="panel"><h2 class="title">{CATEGORIES[c][0]}</h2><ul class="cards">{"".join(map(card, gs))}</ul></section>' for c, gs in groups.items())}</div>''',
+<div class="in">{search}{''.join(f'<section class="panel"><h2 class="title">{CATEGORIES[c][0]}</h2><ul class="cards">{"".join(map(card, gs))}</ul></section>' for c, gs in groups.items())}
+<section class="panel"><h2 class="title">What do I need to learn next?</h2><ul class="cards"><li><a class="cell" href="{FINDER}">{png('protectFromMagic')}<span><b class="rs">Boss Finder</b><span>{FINDER_TEXT}</span></span></a></li></ul></section></div>''',
       data=[{'@context': 'https://schema.org', '@type': 'WebSite', 'name': NAME, 'url': SITE + '/', 'publisher': PERSON}], updated=guides[0]['updated'] if guides else None)
 write('/404.html', f'Page not found - {NAME}', 'That page does not exist.', f'<div class="in"><h1 class="big">Nothing interesting happens.</h1><p class="lede">That guide isn’t here.</p>{btn("See all guides", "/")}</div>', index=False)
 open(OUT + '/robots.txt', 'w').write(f'User-agent: *\nDisallow:\nSitemap: {SITE}/sitemap.xml\n')

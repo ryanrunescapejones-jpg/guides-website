@@ -15,6 +15,13 @@ Whenever a guide is written in the project, it is published here too:
 
 Changing a guide: update the text and the `updated` date. Don't rename the file, because that changes its web address.
 
+## Boss finder
+
+`/boss-finder/` looks up a player on Wise Old Man, shows six PvM skill bars and suggests bosses. Its files are in `src/finder/`: `bosses.js` is the data, `pick.js` the rules, and `node src/finder/test.js` shows what made-up players are told.
+
+- When a boss guide is added, its "Read the Guide" button appears by itself if the file name is in that boss's `guides` in `bosses.js`. Add the video there too, as `v`.
+- A boss counts from 10 kills, or 1 if it has `once`. The page doesn't explain how the bars are worked out, on purpose.
+
 ## How guides are written
 
 - Work from 10Boot's own words, such as a video transcript or notes, and keep how they put things. Text that reads like AI isn't wanted.
