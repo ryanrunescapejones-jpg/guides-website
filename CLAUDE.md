@@ -48,5 +48,8 @@ Every attack that is dodged by moving gets a diagram, right under its heading. T
 - `floor: stone` is for fights indoors or underground. Leave it out for grass.
 - Attacks that are blocked with a prayer get a diagram too. `pray: magic`, `ranged` or `melee` on a tick turns that prayer on, and adds a sidebar with all three. It stays on until the next `pray`.
 - `shoot: {what: lightning, ticks: 2}` sends a projectile from the boss to the player, landing 2 ticks later. `what` is `lightning` (magic) or `cheese` (ranged). Add others in `src/diagram.py`. The build stops if one lands without the right prayer on. A blocked hit shows the game's own 0 hitsplat, `src/icons/hitsplat0.png`. Never draw hitsplats by hand; 10Boot's asset pack has every number.
+- `aura: lightning` or `cheese` puts a glow round the boss. That's the cue for the prayer, so put the matching `pray` on the same line, then `shoot` on the next. The 0 hitsplat is the cue to get ready for the next attack.
+- `count: false` at the top hides the tick bar, for mechanics where you react to what you see instead of counting.
+- Minions: `adds: {icon: brineRatIcon, size: 2, hp: 15}` at the top says what they are. `adds: [[0, 0], [5, 0]]` on a tick places them, in the same order every time, with `~` for a dead one. `kill: [1]` shows the second one (counted from 0) dying to a hitsplat of its Hitpoints, which needs `src/icons/hitsplat<hp>.png`.
 - Look up the boss's size, the tiles hit and the number of ticks. Players move one tile a tick walking and two running.
 - Preview with `python3 src/build.py --drafts`. It stops if the player is standing on a tile that gets hit.

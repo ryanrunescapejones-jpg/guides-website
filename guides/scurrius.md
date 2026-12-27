@@ -133,21 +133,26 @@ At about 80% health, Scurrius goes to the cheese piles to heal up. Whilst he's t
 
 ```mechanic
 name: prayers
-alt: Scurrius fires a lightning bolt at tick 0. The player turns on Protect from Magic at tick 1 and blocks it at tick 2. He throws green cheese at tick 4. The player turns on Protect from Missiles at tick 5 and blocks it at tick 6, then goes back to Protect from Melee.
-grid: [5, 7]
+alt: The player stands next to Scurrius. A blue lightning aura surrounds Scurrius and the player turns on Protect from Magic. The lightning bolt hits for 0, which is the cue to get ready for the next one. A green cheese aura surrounds him, the player turns on Protect from Missiles, and that hits for 0 too. When he stops eating, the player goes back to Protect from Melee.
+count: false
+grid: [5, 6]
 floor: stone
-boss: {icon: scurry, size: 3, at: [1, 0]}
-player: [2, 6]
+boss: {icon: scurry, size: 3, at: [1, 1]}
+player: [2, 4]
 ticks:
-  - {text: "Lightning bolt!", pray: melee, shoot: {what: lightning, ticks: 2}}
-  - {text: Turn on Magic, pray: magic}
-  - {text: Blocked}
-  - {text: Watch for the next one}
-  - {text: "Green cheese!", shoot: {what: cheese, ticks: 2}}
-  - {text: Turn on Ranged, pray: ranged}
-  - {text: Blocked}
+  - {text: Watch for the aura, pray: melee}
+  - {text: "Lightning aura: Magic", pray: magic, aura: lightning}
+  - {text: "Lightning aura: Magic", shoot: {what: lightning, ticks: 1}}
+  - {text: "0! Ready for the next"}
+  - {text: "0! Ready for the next"}
+  - {text: "Cheese aura: Ranged", pray: ranged, aura: cheese}
+  - {text: "Cheese aura: Ranged", shoot: {what: cheese, ticks: 1}}
+  - {text: "0! Ready for the next"}
+  - {text: "0! Ready for the next"}
   - {text: "Stopped eating? Melee", pray: melee}
 ```
+
+Turn the prayer on when the lightning or cheese **aura surrounds Scurrius**. Once you see the **0 hitsplat**, you can get ready for the next one.
 
 This might be your first introduction to prayer switching, but don't panic. You have until the projectile **hits you** to get the correct prayer up. If you're keeping your distance with Ranged or Magic, you'll have more time to react than a melee fighter.
 
@@ -167,6 +172,33 @@ Below 30% health he returns to the centre. Now it's lightning, cheese, falling d
 2. Only switch to Ranged or Magic if you spot the cheese or lightning coming at you.
 3. Move out of the shadows with purpose. The debris can fall several times in a row.
 4. Click on the rats one after the other.
+
+```mechanic
+name: enrage
+alt: Scurrius is in the centre of the room. A shadow appears under the player, who steps off it. A cheese aura surrounds Scurrius, so the player turns on Protect from Missiles and blocks it as the debris lands. Six rats appear and the player goes back to Protect from Melee, killing them one after the other with one hit each, while blocking a lightning bolt and dodging more debris.
+count: false
+grid: [7, 7]
+floor: stone
+boss: {icon: scurry, size: 3, at: [2, 2]}
+adds: {icon: brineRatIcon, size: 2, hp: 15}
+player: [3, 5]
+ticks:
+  - {text: Keep Melee up, pray: melee}
+  - {text: "Shadow under you!", warn: [[3, 5], [0, 1], [5, 1], [1, 3], [6, 4], [5, 6]]}
+  - {text: One click off it, player: [2, 5], warn: [[3, 5], [0, 1], [5, 1], [1, 3], [6, 4], [5, 6]]}
+  - {text: "Cheese aura: Ranged", pray: ranged, aura: cheese, warn: [[3, 5], [0, 1], [5, 1], [1, 3], [6, 4], [5, 6]]}
+  - {text: "Cheese aura: Ranged", shoot: {what: cheese, ticks: 1}, hit: [[3, 5], [0, 1], [5, 1], [1, 3], [6, 4], [5, 6]], smoke: true}
+  - {text: "0! Ready for the next"}
+  - {text: "Rats! Back to Melee", pray: melee, adds: [[0, 0], [5, 0], [0, 2], [5, 2], [0, 5], [5, 5]]}
+  - {text: One hit each, adds: [[0, 0], [5, 1], [0, 3], [5, 3], [0, 5], [3, 5]], kill: [4]}
+  - {text: One hit each, adds: [[0, 1], [5, 2], [0, 4], [5, 4], ~, [3, 5]], kill: [5]}
+  - {text: "Lightning aura: Magic", pray: magic, aura: lightning, adds: [[0, 2], [5, 3], [0, 4], [4, 5], ~, ~], kill: [2], warn: [[2, 5], [6, 1], [1, 1], [0, 6], [5, 0]]}
+  - {text: Move off the shadow, player: [3, 5], shoot: {what: lightning, ticks: 1}, warn: [[2, 5], [6, 1], [1, 1], [0, 6], [5, 0]]}
+  - {text: "0! Ready for the next", adds: [[0, 3], [5, 3], ~, [4, 5], ~, ~], kill: [3], warn: [[2, 5], [6, 1], [1, 1], [0, 6], [5, 0]]}
+  - {text: Back to Melee, pray: melee, adds: [[0, 4], [4, 5], ~, ~, ~, ~], kill: [1], hit: [[2, 5], [6, 1], [1, 1], [0, 6], [5, 0]], smoke: true}
+  - {text: "Last rat, then the boss", adds: [[1, 5], ~, ~, ~, ~, ~], kill: [0]}
+  - {text: Finish him off}
+```
 
 ### After the kill
 
