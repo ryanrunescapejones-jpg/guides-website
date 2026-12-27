@@ -9,7 +9,7 @@ TICK_MS = 600                           # a real game tick
 MOVE_STEPS, MOVE_MS = 5, 30             # frames of movement at the start of a tick
 SPEEDS = [('Full', '-full', 1), ('Half', '', 2), ('1/4', '-quarter', 4)]   # button, end of the file name, times slower
 DEFAULT = 'Half'
-GRASS, LINE = [(74, 92, 44), (69, 86, 41)], (52, 66, 31)
+FLOORS = {'grass': ([(74, 92, 44), (69, 86, 41)], (52, 66, 31)), 'stone': ([(98, 92, 82), (91, 85, 76)], (68, 63, 55))}   # tile colours, line between them
 STONE, INK, ORANGE, YELLOW, WHITE = (58, 51, 41), (0, 0, 1), (255, 152, 31), (255, 255, 0), (255, 255, 255)
 WARN, HIT, SAFE = (214, 84, 40, 120), (230, 24, 16, 205), (0, 255, 255)
 here = os.path.dirname(os.path.abspath(__file__))
@@ -25,6 +25,7 @@ def parse(text):
     boss, player = d['boss']['at'], d['player']
     inside = lambda x, y, s=1: 0 <= x and 0 <= y and x + s <= w and y + s <= h
     if not os.path.exists(os.path.join(here, f"icons/{d['boss']['icon']}.png")): bad.append(f"no icon called {d['boss']['icon']}")
+    if d.get('floor', 'grass') not in FLOORS: bad.append('floor must be one of: ' + ', '.join(FLOORS))
     if not 5 <= w <= 9 or not 5 <= h <= 9: bad.append('grid must be 5 to 9 tiles each way')
     steps = []
     for n, t in enumerate(d['ticks']):
@@ -47,8 +48,9 @@ def frame(d, n, boss, player, landed):
     im = Image.new('RGB', (w * TILE, TOP + h * TILE + BOTTOM), STONE)
     draw = ImageDraw.Draw(im, 'RGBA')
     box = lambda x, y, s=1: (round(x * TILE), round(TOP + y * TILE), round((x + s) * TILE) - 1, round(TOP + (y + s) * TILE) - 1)
+    tiles, line = FLOORS[d.get('floor', 'grass')]
     for x in range(w):
-        for y in range(h): draw.rectangle(box(x, y), GRASS[(x + y) % 2], LINE)
+        for y in range(h): draw.rectangle(box(x, y), tiles[(x + y) % 2], line)
     for c in step['warn']: draw.rectangle(box(*c), WARN)
     if landed:
         for c in step['hit']: draw.rectangle(box(*c), HIT)
