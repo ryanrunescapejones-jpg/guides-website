@@ -4,7 +4,7 @@
 A guide marked "placeholder: true" is on the site, but search engines are asked to skip it.
 Needs: pip install -r requirements.txt
 Every guide is checked first. If one breaks the format, the build stops and says what to fix."""
-import datetime, glob, json, os, re, shutil, struct, sys
+import datetime, glob, hashlib, json, os, re, shutil, struct, sys
 from html import escape as h
 import markdown, yaml
 import diagram
@@ -169,4 +169,15 @@ write('/', 'OSRS Guides - 10Boot', 'OSRS guides by 10Boot. Just the basics to ge
 write('/404.html', f'Page not found - {NAME}', 'That page does not exist.', f'<div class="in"><h1 class="big">Nothing interesting happens.</h1><p class="lede">That guide isn’t here.</p>{btn("See all guides", "/")}</div>', index=False)
 open(OUT + '/robots.txt', 'w').write(f'User-agent: *\nDisallow:\nSitemap: {SITE}/sitemap.xml\n')
 open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc>{f"<lastmod>{d}</lastmod>" if d else ""}</url>' for u, d in urls) + '</urlset>\n')
+
+# Browsers keep files for 10 minutes, so a new page could be shown with an old style file.
+# Each address carries a fingerprint of the file, so a changed file is always fetched again.
+def stamp(path, pattern):
+    def one(m):
+        f = os.path.join(OUT, m[2].lstrip('/')) if m[2].startswith('/') else os.path.join(os.path.dirname(path), m[2])
+        return f'{m[1]}{m[2]}?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}{m[3]}'
+    text = open(path, encoding='utf-8').read()
+    open(path, 'w', encoding='utf-8').write(re.sub(pattern, one, text))
+for f in glob.glob(OUT + '/**/*.css', recursive=True): stamp(f, r'(url\()([^)?:]+\.png)(\))')
+for f in glob.glob(OUT + '/**/*.html', recursive=True): stamp(f, r'((?:href|src|data-gif)=")(/[^"?/][^"?]*\.(?:css|js|gif))(")')
 print(f'Built {len(guides)} guide(s):', ', '.join(SITE + g['url'] for g in guides))
