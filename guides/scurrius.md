@@ -5,7 +5,7 @@ description: New to OSRS bossing? This Scurrius guide covers the gear to bring, 
 category: bosses
 updated: 2026-12-27
 icon: scurry
-intro: Scurrius is a low-level boss, but don't let that fool you. He's designed to be any OSRS noob's first PvM encounter, so here's everything you need to know to tackle him and begin your journey into Old School RuneScape bossing.
+intro: Scurrius is a low-level boss, designed to be any OSRS noob's first PvM encounter. He's a great place to begin your journey into Old School RuneScape bossing, and I'm going to show you everything you need to know to tackle him.
 glance:
   Difficulty: Beginner
   Where: Varrock Sewers
@@ -16,7 +16,7 @@ glance:
   Hitpoints: 500 solo
   Max hit: 13 attacks, 22 falling debris
 short:
-  - Bring rune, green d'hide or mystic, with **5 prayer potions** and the rest food.
+  - Wear adamant or proselyte, green d'hide or mystic. Bring **5 prayer potions** and fill the rest with food.
   - Right-click the broken bars and pick the **private instance**.
   - Keep **Protect from Melee** up, and step off any **shadow** on the floor.
   - "**Green cheese:** pray Ranged. **Lightning bolt:** pray Magic. Then go back to Melee."
@@ -40,7 +40,8 @@ sources:
   Mystic air staff: https://oldschool.runescape.wiki/w/Mystic_air_staff
   Mystic robes: https://oldschool.runescape.wiki/w/Mystic_robes
   Green d'hide body: https://oldschool.runescape.wiki/w/Green_d'hide_body
-  Rune platebody: https://oldschool.runescape.wiki/w/Rune_platebody
+  Adamant platebody: https://oldschool.runescape.wiki/w/Adamant_platebody
+  Proselyte armour: https://oldschool.runescape.wiki/w/Proselyte_armour
   Wind Blast: https://oldschool.runescape.wiki/w/Wind_Blast
   Solo hitpoints: https://www.tonsofxp.com/blog/osrs-scurrius-guide
 ---
@@ -59,11 +60,13 @@ All three combat styles are viable at Scurrius. This is the minimum I'd bring:
 
 | Style | Weapon | Armour |
 |---|---|---|
-| Melee | {icon:runeScimitar} Rune or dragon weapon, a scimitar ideally | Full rune |
+| Melee | {icon:runeScimitar} Rune or dragon weapon, a scimitar ideally | Full adamant, or proselyte for the prayer bonus |
 | Ranged | {icon:yewShortbow} Yew or magic shortbow, with adamant arrows | Full green dragonhide |
 | Magic | {icon:staffOfAir} Mystic or regular air staff | Full mystic |
 
-**What levels is that?** The dragon scimitar needs 60 Attack and Monkey Madness I. The magic shortbow needs 50 Ranged. The rune platebody and green d'hide body both need 40 Defence and Dragon Slayer I.
+**What levels is that?** The dragon scimitar needs 60 Attack and Monkey Madness I. The magic shortbow needs 50 Ranged. The green d'hide body needs 40 Defence and Dragon Slayer I.
+
+**Adamant or proselyte?** Both need 30 Defence. Proselyte also needs 20 Prayer and The Slug Menace quest, but its prayer bonus makes your prayer points last longer. You'll be praying the whole fight, so wear it if you've got it.
 
 **Which runes?** The air staff covers your air runes, so bring the best catalytic rune for your spell. For Wind Blast, at 41 Magic, that's death runes.
 
@@ -127,6 +130,24 @@ At about 80% health, Scurrius goes to the cheese piles to heal up. Whilst he's t
 
 - **Green cheese:** pray Ranged.
 - **Lightning bolt:** pray Magic.
+
+```mechanic
+name: prayers
+alt: Scurrius fires a lightning bolt at tick 0. The player turns on Protect from Magic at tick 1 and blocks it at tick 2. He throws green cheese at tick 4. The player turns on Protect from Missiles at tick 5 and blocks it at tick 6, then goes back to Protect from Melee.
+grid: [5, 7]
+floor: stone
+boss: {icon: scurry, size: 3, at: [1, 0]}
+player: [2, 6]
+ticks:
+  - {text: "Lightning bolt!", pray: melee, shoot: {what: lightning, ticks: 2}}
+  - {text: Turn on Magic, pray: magic}
+  - {text: Blocked}
+  - {text: Watch for the next one}
+  - {text: "Green cheese!", shoot: {what: cheese, ticks: 2}}
+  - {text: Turn on Ranged, pray: ranged}
+  - {text: Blocked}
+  - {text: "Stopped eating? Melee", pray: melee}
+```
 
 This might be your first introduction to prayer switching, but don't panic. You have until the projectile **hits you** to get the correct prayer up. If you're keeping your distance with Ranged or Magic, you'll have more time to react than a melee fighter.
 

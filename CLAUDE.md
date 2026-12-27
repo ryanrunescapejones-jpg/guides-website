@@ -46,5 +46,7 @@ Every attack that is dodged by moving gets a diagram, right under its heading. T
 - Each line under `ticks` is one game tick, starting at tick 0. `text` is the caption. Give `player` or `boss` a new tile to move them; otherwise they stay put.
 - `warn` marks tiles about to be hit, `hit` marks them being hit, `smoke` adds smoke and `say` is the text above the boss.
 - `floor: stone` is for fights indoors or underground. Leave it out for grass.
+- Attacks that are blocked with a prayer get a diagram too. `pray: magic`, `ranged` or `melee` on a tick turns that prayer on, and adds a sidebar with all three. It stays on until the next `pray`.
+- `shoot: {what: lightning, ticks: 2}` sends a projectile from the boss to the player, landing 2 ticks later. `what` is `lightning` (magic) or `cheese` (ranged). Add others in `src/diagram.py`. The build stops if one lands without the right prayer on.
 - Look up the boss's size, the tiles hit and the number of ticks. Players move one tile a tick walking and two running.
 - Preview with `python3 src/build.py --drafts`. It stops if the player is standing on a tile that gets hit.
