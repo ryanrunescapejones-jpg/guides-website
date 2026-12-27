@@ -1,5 +1,5 @@
 // Works out a player's skill bars and picks the next bosses. No page code, so the rules can be read and tested on their own.
-const LEVELS=['attack','strength','defence','ranged','magic','hitpoints','prayer','slayer','agility','farming','firemaking','woodcutting','fishing'];
+const LEVELS=['attack','strength','defence','ranged','magic','hitpoints','prayer','slayer','agility','farming'];
 const COMPETENT=10;        // kills before a boss counts. Fewer than that and it's one to keep practising. One-off bosses (`once`), such as Jad, need 1
 const NEAR=5;              // how far below the wiki's recommended levels is still fine
 const PERCENT=[20,40,60,80,100,100];   // what the hardest boss they are competent at is worth, Easy to Grandmaster. Full from Master up: 100% means ready to start anything, not able to do everything
@@ -31,12 +31,12 @@ function skillBars(bosses,skills,p){
 
 // up to three new bosses that bring up the weakest skills without jumping too far ahead, and up to three started ones to keep practising
 function recommend(bosses,skills,p){
-  const done=bosses.filter(b=>competent(b,p)), fights=done.filter(b=>!b.skilling), {tier,percent}=skillBars(bosses,skills,p);
+  const done=bosses.filter(b=>competent(b,p)), {tier,percent}=skillBars(bosses,skills,p);
   // the highest tier with two competent bosses is where the player stands, so one odd boss doesn't move it
-  let at=-1; for(let t=0;t<6;t++) if(fights.filter(b=>b.tier===t).length>=2) at=t;
+  let at=-1; for(let t=0;t<6;t++) if(done.filter(b=>b.tier===t).length>=2) at=t;
   const started=bosses.filter(b=>practising(b,p));
-  const reach=at>=0?Math.min(5,at+1):fights.length||started.length?1:0;
-  const linked=b=>[...fights,...started].some(d=>(NEXT[d.id]||[]).includes(b.id));
+  const reach=at>=0?Math.min(5,at+1):done.length||started.length?1:0;
+  const linked=b=>[...done,...started].some(d=>(NEXT[d.id]||[]).includes(b.id));
   const score=(b,now)=>{
     const g=gap(b,p.lv); let n=0;
     b.skills.forEach(s=>{
@@ -48,7 +48,6 @@ function recommend(bosses,skills,p){
     if(linked(b)) n+=1.5;
     if(at<1) n+=.6*b.skills.filter(s=>s==='move'||s==='pray').length;   // movement and prayer are the core of the base
     if(b.wild) n-=2;
-    if(b.skilling) n-=3;
     if(b.solo&&!done.some(d=>d.id==='gwdteam')) n-=1.5;
     return n-.4*g.worst;
   };
@@ -57,7 +56,7 @@ function recommend(bosses,skills,p){
   if(early) list=left.sort((x,y)=>gap(x,p.lv).worst-gap(y,p.lv).worst).filter(b=>gap(b,p.lv).worst<=20).slice(0,3);
   const picks=[], now={...percent}, take=b=>{picks.push(b);list=list.filter(x=>x!==b);b.skills.forEach(s=>{now[s]=Math.max(now[s],PERCENT[b.tier]);});};
   const first=bosses.find(b=>b.id==='brutus');
-  if(!fights.length&&!started.length) take(first);                                   // everyone starts at Brutus
+  if(!done.length&&!started.length) take(first);                                   // everyone starts at Brutus
   while(picks.length<3&&list.length)                                // each pick is judged as if the ones before it were done
     take(list.reduce((x,y)=>score(y,now)>score(x,now)?y:x));
   const card=b=>({b,g:gap(b,p.lv)});

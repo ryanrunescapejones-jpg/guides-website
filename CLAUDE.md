@@ -20,6 +20,7 @@ Changing a guide: update the text and the `updated` date. Don't rename the file,
 `/boss-finder/` looks up a player on Wise Old Man, shows six PvM skill bars and suggests bosses. Its files are in `src/finder/`: `bosses.js` is the data, `pick.js` the rules, and `node src/finder/test.js` shows what made-up players are told.
 
 - When a boss guide is added, its "Read the Guide" button appears by itself if the file name is in that boss's `guides` in `bosses.js`. Add the video there too, as `v`.
+- Skilling bosses (Wintertodt, Tempoross and Zalcano) are left out on purpose.
 - A boss counts from 10 kills, or 1 if it has `once`. The page doesn't explain how the bars are worked out, on purpose.
 
 ## Home page menu

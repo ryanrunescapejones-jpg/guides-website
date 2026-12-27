@@ -6,8 +6,6 @@ const TIERS=["Easy","Medium","Hard","Elite","Master","Grandmaster"];
 const SKILLS=[{"id":"move","name":"Movement"},{"id":"pray","name":"Prayer"},{"id":"gear","name":"Gear switching"},{"id":"res","name":"Resources"},{"id":"adds","name":"Extra enemies"},{"id":"time","name":"Timing"}];
 const BOSSES = [
   {"id": "brutus", "name": "Brutus", "tier": 0, "skills": ["move"], "img": "Brutus", "wom": ["brutus"], "need": [{"hitpoints": 20}], "v": "2GuzM_7hUZY", "guides": ["brutus"]},
-  {"id": "wt", "name": "Wintertodt", "tier": 0, "skills": ["move", "res"], "img": "Wintertodt", "wom": ["wintertodt"], "hard": {"firemaking": 50}, "need": [{"woodcutting": 35}], "skilling": 1, "guides": ["wintertodt"]},
-  {"id": "temp", "name": "Tempoross", "tier": 0, "skills": ["move"], "img": "Tempoross", "wom": ["tempoross"], "hard": {"fishing": 35}, "skilling": 1, "guides": ["tempoross"]},
   {"id": "barrows", "name": "Barrows", "tier": 0, "skills": ["pray"], "img": "BarrowsBrothers", "wom": ["barrows_chests"], "need": [{"magic": 35, "prayer": 43}], "v": "bugoOg0sn10", "guides": ["barrows"]},
   {"id": "obryo", "name": "Obor & Bryophyta", "tier": 0, "skills": ["res", "adds"], "img": "Obor", "wom": ["obor", "bryophyta"], "need": [{"attack": 40, "strength": 40, "defence": 40, "prayer": 43}], "guides": ["obor", "bryophyta"]},
   {"id": "deranged", "name": "Deranged Archaeologist", "tier": 0, "skills": ["time"], "img": "DerangedArchaeologist", "wom": ["deranged_archaeologist"], "need": [{"magic": 50, "prayer": 40}], "guides": ["deranged-archaeologist"]},
@@ -21,7 +19,6 @@ const BOSSES = [
   {"id": "kraken", "name": "Kraken", "tier": 1, "skills": ["res"], "img": "Kraken", "wom": ["kraken"], "hard": {"slayer": 87}, "need": [{"magic": 75}], "guides": ["kraken"]},
   {"id": "sara", "name": "Sarachnis", "tier": 1, "skills": ["pray", "adds"], "img": "Sarachnis", "wom": ["sarachnis"], "need": [{"attack": 60, "strength": 60, "defence": 60}], "guides": ["sarachnis"]},
   {"id": "kbd", "name": "King Black Dragon", "tier": 1, "skills": ["res"], "img": "KingBlackDragon", "wom": ["king_black_dragon"], "need": [{"attack": 65}, {"strength": 65}, {"ranged": 65}], "wild": 1, "v": "qyq6mFpM91Q", "guides": ["king-black-dragon"]},
-  {"id": "zalcano", "name": "Zalcano", "tier": 1, "skills": ["move"], "img": "Zalcano", "wom": ["zalcano"], "skilling": 1, "guides": ["zalcano"]},
   {"id": "thermy", "name": "Thermonuclear smoke devil", "tier": 1, "skills": ["res", "time"], "img": "ThermonuclearSmokeDevil", "wom": ["thermonuclear_smoke_devil"], "hard": {"slayer": 93}, "need": [{"attack": 85, "strength": 85}], "guides": ["thermonuclear-smoke-devil"]},
   {"id": "mimic", "name": "The Mimic", "tier": 1, "skills": ["move", "adds"], "img": "TheMimic", "wom": ["mimic"], "need": [{"attack": 70}, {"strength": 70}, {"ranged": 70}], "once": 1, "guides": ["the-mimic"]},
   {"id": "titans", "name": "Royal Titans", "tier": 1, "skills": ["move", "gear", "adds"], "img": "RoyalTitans", "wom": ["the_royal_titans"], "need": [{"attack": 70, "strength": 70, "defence": 70, "ranged": 70, "magic": 75}], "v": "vaBPjsuP81M", "guides": ["royal-titans"]},
