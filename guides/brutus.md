@@ -5,7 +5,6 @@ description: Looking to get into PvM in Old School RuneScape but not sure where 
 category: bosses
 updated: 2026-12-27
 icon: beef
-draft: true
 intro: Brutus is Old School RuneScape's easiest boss. PvM has historically been reserved for only the sweatiest of nerds, but now literally anyone can get involved and start learning some real mechanics pretty much straight off Tutorial Island.
 glance:
   Difficulty: Beginner

@@ -6,7 +6,7 @@ Text guides for Old School RuneScape that should rank in Google. Wiki-like in la
 
 Whenever a guide is written in the project, it is published here too:
 
-1. Copy `guides/_template.md` to `guides/<web-address>.md` and fill in everything. `guides/scurrius.md` is the model.
+1. Copy `guides/_template.md` to `guides/<web-address>.md` and fill in everything. `guides/brutus.md` is the model.
 2. Look up every number (levels, max hits, drop rates) and list the pages used under `sources`. They are a record for whoever edits the guide and aren't shown on the site. Say what couldn't be confirmed instead of guessing.
 3. If 10Boot has a video on the subject, add it under `video` and keep the advice consistent with it. The videos are in `src/data/feed.json` of the 10boot-website repository.
 4. Link to other guides where it helps, as `[Scurrius](/scurrius/)`, and add a link back from those.
