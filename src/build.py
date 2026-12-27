@@ -17,6 +17,8 @@ TWITCH = 'https://www.twitch.tv/10boottv'
 GROUP = f'If you\'re struggling to find a group to do this content with, get involved in our <a href="{DISCORD}">community Discord server</a>.'
 NAME = '10Boot Guides'
 FINDER = '/boss-finder/'
+# bosses that slide through the home page's Boss Finder panel. The timing in guides.css is for 8
+PARADE = ['Brutus', 'Scurrius', 'RoyalTitans', 'MoonsOfPerilBloodMoon', 'TzTokJad', 'Zulrah', 'Vorkath', 'TzKalZuk']
 # the home page's right-click menu, in the game's own words and colours: n is an NPC (yellow), s is scenery (cyan), i is an item (orange)
 OPTIONS = [('Attack', 'Brutus', '/brutus/', 'n'), ('Attack', 'Scurrius', '/scurrius/', 'n'), ('Join', 'Bootcamp Discord', DISCORD, 'n')]
 # address: (menu name, page heading, description, sections every guide must have, in this order)
@@ -167,7 +169,7 @@ open(OUT + FINDER + 'finder.js', 'w', encoding='utf-8').write('const PUBLISHED =
 search = '<label class="search"><span class="rs">Search guides</span><input type="search" id="q" autocomplete="off"></label><p id="none" hidden>No guide matches that yet.</p>' if len(guides) >= SEARCH_FROM else ''
 write('/', 'OSRS Guides - 10Boot', 'OSRS guides by 10Boot. Just the basics to get you bossing. No extra sweatiness.', f'''<div class="hero"><div class="in"><div class="pitch"><h1 class="big">OSRS Guides.</h1><p>Just the basics to get you bossing. No extra sweatiness.</p>
 <nav class="menu" aria-label="Quick links"><h2>Choose Option</h2>{''.join(f'<a class="rs" href="{u}">{verb} <span class="{c}">{t}</span></a>' for verb, t, u, c in OPTIONS)}</nav></div>
-<section class="panel tool" aria-labelledby="tool"><h2 class="title" id="tool">Boss Finder</h2><div class="body"><p class="rs ask">Don’t know what to fight first?</p><img src="{FINDER}sprites/Brutus.png" width="150" height="150" alt=""><p class="rs">My tool can help you find out.</p>{btn('Find a boss', FINDER)}</div></section></div></div>
+<section class="panel tool" aria-labelledby="tool"><h2 class="title" id="tool">Boss Finder</h2><div class="body"><p class="rs ask">Don’t know what to fight first?</p><div class="parade" aria-hidden="true">{''.join(f'<span style="--i:{i}"><img src="{FINDER}sprites/{s}.png" width="150" height="150" alt=""></span>' for i, s in enumerate(PARADE))}</div><p class="rs">My tool can help you find out.</p>{btn('Find a boss', FINDER)}</div></section></div></div>
 <div class="in">{search}{''.join(f'<section class="panel"><h2 class="title">{CATEGORIES[c][0]}</h2><ul class="cards">{"".join(map(card, gs))}</ul></section>' for c, gs in groups.items())}</div>''',
       data=[{'@context': 'https://schema.org', '@type': 'WebSite', 'name': NAME, 'url': SITE + '/', 'publisher': PERSON}], updated=guides[0]['updated'] if guides else None)
 write('/404.html', f'Page not found - {NAME}', 'That page does not exist.', f'<div class="in"><h1 class="big">Nothing interesting happens.</h1><p class="lede">That guide isn’t here.</p>{btn("See all guides", "/")}</div>', index=False)
