@@ -5,8 +5,10 @@ import yaml
 from PIL import Image, ImageDraw, ImageFont
 
 TILE, TOP, BOTTOM = 48, 44, 48          # sizes in pixels: one tile, the tick bar above, the caption below
-TICK_MS = 1200                          # half speed, because a real tick is 600 ms
-MOVE_STEPS, MOVE_MS = 5, 60             # frames of movement at the start of a tick
+TICK_MS = 600                           # a real game tick
+MOVE_STEPS, MOVE_MS = 5, 30             # frames of movement at the start of a tick
+SPEEDS = [('Full', '-full', 1), ('Half', '', 2), ('1/4', '-quarter', 4)]   # button, end of the file name, times slower
+DEFAULT = 'Half'
 GRASS, LINE = [(74, 92, 44), (69, 86, 41)], (52, 66, 31)
 STONE, INK, ORANGE, YELLOW, WHITE = (58, 51, 41), (0, 0, 1), (255, 152, 31), (255, 255, 0), (255, 255, 255)
 WARN, HIT, SAFE = (214, 84, 40, 120), (230, 24, 16, 205), (0, 255, 255)
@@ -75,7 +77,7 @@ def frame(d, n, boss, player, landed):
     return im
 
 def render(d, path):
-    """Writes <path>.gif, and <path>.png with the key moment for people who turn animations off."""
+    """Writes a GIF per speed, and <path>.png with the key moment for people who turn animations off."""
     frames, times, start = [], [], d['steps'][0]
     boss, player = start['boss'], start['player']
     for n, s in enumerate(d['steps']):
@@ -93,11 +95,13 @@ def render(d, path):
     for i, f in enumerate(frames): sheet.paste(f, (0, i * f.height))
     palette = sheet.quantize(128, dither=Image.Dither.NONE)
     frames = [f.quantize(palette=palette, dither=Image.Dither.NONE) for f in frames]
-    frames[0].save(path + '.gif', save_all=True, append_images=frames[1:], duration=times, loop=0, optimize=False)
+    for _, end, slower in SPEEDS:
+        frames[0].save(f'{path}{end}.gif', save_all=True, append_images=frames[1:], duration=[t * slower for t in times], loop=0, optimize=False)
 
 def html(d, src):
     w, h = d['grid'][0] * TILE, TOP + d['grid'][1] * TILE + BOTTOM
     alt = d['alt'].replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
+    buttons = ''.join(f'<button type="button" data-gif="{src}{end}.gif" aria-pressed="{str(name == DEFAULT).lower()}">{name}</button>' for name, end, _ in SPEEDS)
     return (f'<figure class="mechanic"><picture><source media="(prefers-reduced-motion:reduce)" srcset="{src}.png">'
             f'<img src="{src}.gif" width="{w}" height="{h}" alt="{alt}" loading="lazy"></picture>'
-            '<figcaption>Shown at half speed. One tick is 0.6 seconds.</figcaption></figure>')
+            f'<figcaption><span class="speed" role="group" aria-label="Speed" hidden>Speed {buttons}</span></figcaption></figure>')

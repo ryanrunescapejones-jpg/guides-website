@@ -28,7 +28,7 @@ Changing a guide: update the text and the `updated` date. Don't rename the file,
 
 ## Mechanic diagrams
 
-Every attack that is dodged by moving gets a diagram, right under its heading. The game is ticks and a grid, so the diagram shows exactly that: a looping GIF with one step per tick. The build draws it from a block in the guide, such as this one, cut short from `guides/brutus.md`:
+Every attack that is dodged by moving gets a diagram, right under its heading. The game is ticks and a grid, so the diagram shows exactly that: a looping GIF with one step per tick, and buttons for full, half and 1/4 speed. The build draws it from a block in the guide, such as this one, cut short from `guides/brutus.md`:
 
     ```mechanic
     name: snort
