@@ -22,6 +22,10 @@ Changing a guide: update the text and the `updated` date. Don't rename the file,
 - When a boss guide is added, its "Read the Guide" button appears by itself if the file name is in that boss's `guides` in `bosses.js`. Add the video there too, as `v`.
 - A boss counts from 10 kills, or 1 if it has `once`. The page doesn't explain how the bars are worked out, on purpose.
 
+## Home page menu
+
+The "Choose Option" menu on the home page is `OPTIONS` in `src/build.py`. It's one column, like the game's right-click menu, and the colours follow the game's.
+
 ## How guides are written
 
 - Work from 10Boot's own words, such as a video transcript or notes, and keep how they put things. Text that reads like AI isn't wanted.

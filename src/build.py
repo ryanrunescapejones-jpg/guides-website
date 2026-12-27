@@ -14,6 +14,8 @@ MAIN, CLAN = 'https://10boot.com/', 'https://bootcamp.10boot.com/'
 DISCORD, YT = 'https://discord.com/invite/3hx3jBcs7Z', 'https://www.youtube.com/@10boot'
 NAME = '10Boot Guides'
 FINDER = '/boss-finder/'
+# the home page's right-click menu, in the game's own words and colours: n is an NPC (yellow), s is scenery (cyan), i is an item (orange)
+OPTIONS = [('Attack', 'Brutus', '/brutus/', 'n'), ('Attack', 'Scurrius', '/scurrius/', 'n'), ('Join', 'Bootcamp Discord', DISCORD, 'n')]
 # address: (menu name, page heading, description, sections every guide must have, in this order)
 CATEGORIES = {
     'bosses': ('Bosses', 'OSRS boss guides', 'Simple Old School RuneScape boss guides for beginner and mid-level players: gear, prayers, phases and loot.',
@@ -159,9 +161,10 @@ shutil.copytree('finder/sprites', OUT + FINDER + 'sprites'); shutil.copy('finder
 open(OUT + FINDER + 'finder.js', 'w', encoding='utf-8').write('const PUBLISHED = ' + json.dumps([g['slug'] for g in guides if ready(g)]) + ';\n' + part('bosses.js') + part('pick.js') + part('app.js'))
 
 search = '<label class="search"><span class="rs">Search guides</span><input type="search" id="q" autocomplete="off"></label><p id="none" hidden>No guide matches that yet.</p>' if len(guides) >= SEARCH_FROM else ''
-write('/', 'OSRS Guides - 10Boot', 'OSRS guides by 10Boot. Just the basics to get you bossing. No extra sweatiness.', f'''<div class="hero"><div class="in"><h1 class="big">OSRS Guides.</h1><p>Just the basics to get you bossing. No extra sweatiness.</p></div></div>
-<div class="in">{search}{''.join(f'<section class="panel"><h2 class="title">{CATEGORIES[c][0]}</h2><ul class="cards">{"".join(map(card, gs))}</ul></section>' for c, gs in groups.items())}
-<section class="panel"><h2 class="title">What do I need to learn next?</h2><ul class="cards"><li><a class="cell" href="{FINDER}">{png('protectFromMagic')}<span><b class="rs">Boss Finder</b><span>{FINDER_TEXT}</span></span></a></li></ul></section></div>''',
+write('/', 'OSRS Guides - 10Boot', 'OSRS guides by 10Boot. Just the basics to get you bossing. No extra sweatiness.', f'''<div class="hero"><div class="in"><div class="pitch"><h1 class="big">OSRS Guides.</h1><p>Just the basics to get you bossing. No extra sweatiness.</p>
+<nav class="menu" aria-label="Quick links"><h2>Choose Option</h2>{''.join(f'<a class="rs" href="{u}">{verb} <span class="{c}">{t}</span></a>' for verb, t, u, c in OPTIONS)}</nav></div>
+<section class="panel tool" aria-labelledby="tool"><h2 class="title" id="tool">Don’t know what to fight first?</h2><div class="body"><p class="who">{''.join(f'<img src="{FINDER}sprites/{s}.png" width="84" height="84" alt="">' for s in ('Brutus', 'Scurrius', 'Amoxliatl'))}</p><p>My tool can help you find out.</p>{btn('Boss Finder', FINDER)}</div></section></div></div>
+<div class="in">{search}{''.join(f'<section class="panel"><h2 class="title">{CATEGORIES[c][0]}</h2><ul class="cards">{"".join(map(card, gs))}</ul></section>' for c, gs in groups.items())}</div>''',
       data=[{'@context': 'https://schema.org', '@type': 'WebSite', 'name': NAME, 'url': SITE + '/', 'publisher': PERSON}], updated=guides[0]['updated'] if guides else None)
 write('/404.html', f'Page not found - {NAME}', 'That page does not exist.', f'<div class="in"><h1 class="big">Nothing interesting happens.</h1><p class="lede">That guide isn’t here.</p>{btn("See all guides", "/")}</div>', index=False)
 open(OUT + '/robots.txt', 'w').write(f'User-agent: *\nDisallow:\nSitemap: {SITE}/sitemap.xml\n')
