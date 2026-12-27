@@ -51,7 +51,9 @@ You can kill Brutus with Melee, Ranged or Magic. This is the bare minimum:
 |---|---|---|
 | Melee | {icon:adamantScimitar} Adamant scimitar | 30 Attack |
 | Magic | {icon:staffOfEarth} Staff of earth, with air and mind runes | 9 Magic, for Earth Strike |
-| Ranged | {icon:yewShortbow} Yew shortbow (members) with iron arrows | 40 Ranged |
+| Ranged | {icon:yewShortbow} Yew shortbow (members) with the best arrows you can afford | 40 Ranged |
+
+**Which arrows?** Rune arrows are overkill. Anything between steel and adamant is the sweet spot between price and performance at this level.
 
 **On free-to-play?** The yew shortbow is members only. Use a maple shortbow instead, at 30 Ranged.
 
