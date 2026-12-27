@@ -30,7 +30,11 @@ The "Choose Option" menu on the home page is `OPTIONS` in `src/build.py`. It's o
 
 ## Site switcher
 
-The arrow beside the logo opens a menu of all three sites. It's `src/switcher.py`, and the file is identical in 10boot-website, bootcamp-website and guides-website, so change all three together. The menus only list their own site's pages. Set `GUIDES_OPEN` to `True` in all three when the guides are ready to be linked from the other sites.
+The arrow beside the logo opens a menu of all three sites. It's `src/switcher.py`, and the file is identical in 10boot-website, bootcamp-website and guides-website, so change all three together. The menus only list their own site's pages. `GUIDES_OPEN` greys out Guides on the other two sites when it's `False`.
+
+## Construction tape
+
+The UNDER CONSTRUCTION tape above the header is `src/construction.py`, also identical in all three. To take it down, set `UNDER_CONSTRUCTION` to `False` in each.
 
 ## How guides are written
 
