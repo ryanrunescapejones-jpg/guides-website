@@ -23,6 +23,7 @@ function card(x){
   const e=el('div',{className:'about'},el('h3',{className:'rs',textContent:b.name}),el('p',{className:'tier',textContent:TIERS[b.tier]+(b.sub?' · '+cap(b.sub.toLowerCase()):'')+kc}));
   if(g.soft.length) e.append(el('p',{textContent:'Suggested: '+list(g.soft.map(m=>`${m.want} ${cap(m.skill)} (you have ${m.have})`))}));
   if(b.wild) e.append(el('p',{textContent:'In the Wilderness, so other players can attack you.'}));
+  if(b.group) e.append(el('p',{innerHTML:GROUP}));
   return el('div',{className:'pick'},el('img',{src:`sprites/${b.img}.png`,alt:''}),e,acts);
 }
 

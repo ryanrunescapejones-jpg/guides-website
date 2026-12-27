@@ -3,6 +3,7 @@ title: Brutus
 seo_title: "Brutus OSRS Guide – Easiest Boss for New Players"
 description: Looking to get into PvM in Old School RuneScape but not sure where to start? This Brutus guide covers the basics of OSRS's easiest entry-level boss.
 category: bosses
+group: false
 updated: 2026-12-27
 icon: beef
 intro: Brutus is Old School RuneScape's easiest boss. PvM has historically been reserved for only the sweatiest of nerds, but now literally anyone can get involved and start learning some real mechanics pretty much straight off Tutorial Island.

@@ -5,6 +5,7 @@ title: Short name of the subject
 seo_title: "What people type into Google, up to 60 characters"
 description: One or two sentences that make someone click in Google. Between 70 and 170 characters.
 category: bosses   # one of the CATEGORIES in src/build.py
+group: false   # bosses only: true if it's fought in a group. Adds the line about finding a group on Discord. Raids always get it
 updated: 2026-01-01   # the day the facts were last checked
 icon: scurry   # from src/icons. Add one with: python3 src/add_icon.py name
 intro: Two or three sentences. What is it, who is it for, and why bother?

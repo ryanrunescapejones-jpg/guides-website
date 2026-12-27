@@ -3,6 +3,7 @@ title: Scurrius
 seo_title: "Scurrius OSRS Guide – The Rat King for Beginners"
 description: New to OSRS bossing? This Scurrius guide covers the gear to bring, how to dodge the falling debris, and your first prayer switches against the Rat King.
 category: bosses
+group: false
 updated: 2026-12-27
 icon: scurry
 intro: Scurrius is a low-level boss, designed to be any OSRS noob's first PvM encounter. He's a great place to begin your journey into Old School RuneScape bossing, and I'm going to show you everything you need to know to tackle him.

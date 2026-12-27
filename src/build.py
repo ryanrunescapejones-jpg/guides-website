@@ -12,6 +12,9 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 SITE, OUT = 'https://guides.10boot.com', '../site'
 MAIN, CLAN = 'https://10boot.com/', 'https://bootcamp.10boot.com/'
 DISCORD, YT = 'https://discord.com/invite/3hx3jBcs7Z', 'https://www.youtube.com/@10boot'
+TWITCH = 'https://www.twitch.tv/10boottv'
+# shown on raids, on guides with "group: true", and on group bosses in the boss finder
+GROUP = f'If you\'re struggling to find a group to do this content with, get involved in our <a href="{DISCORD}">community Discord server</a>.'
 NAME = '10Boot Guides'
 FINDER = '/boss-finder/'
 # the home page's right-click menu, in the game's own words and colours: n is an NPC (yellow), s is scenery (cyan), i is an item (orange)
@@ -42,6 +45,7 @@ def read(path):
     missing = [k for k in ('title', 'seo_title', 'description', 'category', 'updated', 'icon', 'intro', 'glance', 'short', 'sources') if not g.get(k) and not (k == 'sources' and g.get('placeholder'))]
     if missing: return None, ['missing settings: ' + ', '.join(missing)]
     if not re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', slug) or slug in CATEGORIES or slug == FINDER.strip('/'): bad.append('the file name must be lowercase words joined by dashes, and not a category name or boss-finder')
+    if g['category'] == 'bosses' and type(g.get('group')) is not bool and not g.get('placeholder'): bad.append('group must be true (fought in a group) or false')
     if g['category'] not in CATEGORIES: return None, bad + ['category must be one of: ' + ', '.join(CATEGORIES)]
     if len(g['seo_title']) > 60: bad.append(f"seo_title is {len(g['seo_title'])} characters, the limit is 60")
     if not 70 <= len(g['description']) <= 170: bad.append(f"description is {len(g['description'])} characters, aim for 70 to 170")
@@ -109,7 +113,7 @@ def write(path, title, desc, body, index=True, data=None, updated=None, kind='we
 {''.join('<script type="application/ld+json">' + json.dumps(d).replace('</', '<\\/') + '</script>' for d in data or [])}
 <script>window.goatcounter={{path:p=>location.host+p}}</script><script data-goatcounter="https://10boot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><div class="in"><a href="/"><img class="me" src="/assets/avatar.webp" width="40" height="40" alt=""><b class="rs">{NAME}</b></a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button><nav id="nav" aria-label="Main"><ul>{nav}</ul></nav></div></header>
+<header class="bar"><div class="in"><a href="/"><img class="me" src="/assets/avatar.webp" width="40" height="40" alt=""><b class="rs">{NAME}</b></a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button><nav id="nav" aria-label="Main"><ul>{nav}</ul></nav><div class="watch"><a href="{TWITCH}" aria-label="10Boot on Twitch" title="Twitch"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></a><a href="{YT}" aria-label="10Boot on YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div></div></header>
 <main id="main">{body}</main>
 <footer><div class="in"><p><a href="{MAIN}">10boot.com</a> &nbsp; <a href="{CLAN}">Bootcamp clan</a> &nbsp; <a href="{YT}">YouTube</a> &nbsp; <a href="{DISCORD}">Discord</a></p>
 <p>This is a fan-made site. Old School RuneScape and its item icons belong to Jagex, which does not run or endorse this site. Icons come from the OSRS Wiki through <a href="https://github.com/Dava96/osrs-icons">osrs-icons</a> (CC BY-NC-SA 3.0). Fonts are built from <a href="https://github.com/RuneStar/fonts">RuneStar fonts</a> (CC0).</p></div></footer></body></html>'''
@@ -140,7 +144,7 @@ for g in guides:
 <article class="scroll-panel"><h1>{h(g['title'])}</h1>
 <aside class="panel glance" aria-label="At a glance"><div class="pic">{png(g['icon'], 3)}</div><dl>{glance}</dl></aside>
 <p class="lede">{inline(g['intro'])}</p>
-<section class="short"><h2>The short version</h2><ul>{''.join(f'<li>{inline(s)}</li>' for s in g['short'])}</ul></section>
+<section class="short"><h2>The short version</h2><ul>{''.join(f'<li>{inline(s)}</li>' for s in g['short'])}</ul></section>{f'<p class="group">{GROUP}</p>' if g.get('group') or g['category'] == 'raids' else ''}
 {g['html']}{video}
 <p class="small src">Updated <time datetime="{g['updated']}">{day(g['updated'])}</time>.</p></article>
 <div class="after"><section class="panel stuck"><div><h2>Still stuck?</h2><p>Open a Get Help ticket in our Discord and someone will teach you 1-on-1, for free.</p></div>{btn('Join our Discord', DISCORD)}</section>
@@ -158,7 +162,7 @@ FINDER_TEXT = 'Enter your username to see your PvM skills and the bosses to try 
 write(FINDER, f'OSRS Boss Finder - {NAME}', FINDER_TEXT, part('page.html'), data=[crumbs(('Guides', '/'), ('Boss Finder', FINDER))],
       head=f'<link rel="stylesheet" href="{FINDER}finder.css"><script type="module" src="{FINDER}finder.js"></script>')
 shutil.copytree('finder/sprites', OUT + FINDER + 'sprites'); shutil.copy('finder/finder.css', OUT + FINDER)
-open(OUT + FINDER + 'finder.js', 'w', encoding='utf-8').write('const PUBLISHED = ' + json.dumps([g['slug'] for g in guides if ready(g)]) + ';\n' + part('bosses.js') + part('pick.js') + part('app.js'))
+open(OUT + FINDER + 'finder.js', 'w', encoding='utf-8').write('const PUBLISHED = ' + json.dumps([g['slug'] for g in guides if ready(g)]) + f';\nconst GROUP = {json.dumps(GROUP)};\n' + part('bosses.js') + part('pick.js') + part('app.js'))
 
 search = '<label class="search"><span class="rs">Search guides</span><input type="search" id="q" autocomplete="off"></label><p id="none" hidden>No guide matches that yet.</p>' if len(guides) >= SEARCH_FROM else ''
 write('/', 'OSRS Guides - 10Boot', 'OSRS guides by 10Boot. Just the basics to get you bossing. No extra sweatiness.', f'''<div class="hero"><div class="in"><div class="pitch"><h1 class="big">OSRS Guides.</h1><p>Just the basics to get you bossing. No extra sweatiness.</p>
