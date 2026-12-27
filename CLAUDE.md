@@ -28,6 +28,10 @@ Changing a guide: update the text and the `updated` date. Don't rename the file,
 
 The "Choose Option" menu on the home page is `OPTIONS` in `src/build.py`. It's one column, like the game's right-click menu, and the colours follow the game's.
 
+## Site switcher
+
+The arrow beside the logo opens a menu of all three sites. It's `src/switcher.py`, and the file is identical in 10boot-website, bootcamp-website and guides-website, so change all three together. The menus only list their own site's pages. Set `GUIDES_OPEN` to `True` in all three when the guides are ready to be linked from the other sites.
+
 ## How guides are written
 
 - Work from 10Boot's own words, such as a video transcript or notes, and keep how they put things. Text that reads like AI isn't wanted.
