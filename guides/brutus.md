@@ -25,6 +25,7 @@ video:
   id: 2GuzM_7hUZY
   title: The ONLY Brutus Guide you NEED (OSRS COW BOSS)
   date: 2026-03-06
+next: [scurrius]
 sources:
   Brutus: https://oldschool.runescape.wiki/w/Brutus
   Brutus strategies: https://oldschool.runescape.wiki/w/Brutus/Strategies

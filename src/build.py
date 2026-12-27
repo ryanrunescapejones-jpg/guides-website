@@ -82,8 +82,11 @@ slugs = {g['slug'] for g in guides}
 for g in guides:  # links between guides are written [Scurrius](/scurrius/)
     for link in re.findall(r'\]\(/([^)#]*?)/?(?:#[^)]*)?\)', g['body']):
         if link not in slugs | set(CATEGORIES): errors.append(f"{g['slug']}.md: links to /{link}/, which isn't published")
+    for s in g.get('next', []):
+        if s not in slugs: errors.append(f"{g['slug']}.md: next names {s}, which isn't published")
 if errors: sys.exit('Not built. Please fix:\n- ' + '\n- '.join(errors))
-guides.sort(key=lambda g: (g['updated'], g['slug']), reverse=True)
+guides.sort(key=lambda g: g['slug'].removeprefix('the-'))
+guides.sort(key=lambda g: (not g.get('placeholder'), g['updated'] if not g.get('placeholder') else datetime.date.min), reverse=True)  # finished guides first, newest first, then placeholders A to Z
 groups = {c: [g for g in guides if g['category'] == c] for c in CATEGORIES}
 groups = {c: gs for c, gs in groups.items() if gs}
 shutil.rmtree(OUT, ignore_errors=True); shutil.copytree('assets', OUT + '/assets'); shutil.copytree('icons', OUT + '/icons'); os.makedirs(OUT + '/diagrams')
@@ -126,7 +129,7 @@ for g in guides:
     toc = ''.join(f'<li><a href="#{t["id"]}">{t["name"]}</a>' + ('<ul>' + ''.join(f'<li><a href="#{c["id"]}">{c["name"]}</a></li>' for c in t['children']) + '</ul>' if t['children'] and t['name'] != 'Common questions' else '') + '</li>' for t in g['toc'])
     if v: toc += '<li><a href="#video">Watch the video</a></li>'
     video = f'''<h2 id="video">Watch the video</h2><a class="video" href="https://www.youtube.com/watch?v={v['id']}" data-embed="https://www.youtube-nocookie.com/embed/{v['id']}?autoplay=1" data-title="{h(v['title'])}" aria-label="Play {h(v['title'])}"><img src="https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg" alt="" loading="lazy"><span class="play rs">Play</span></a><p class="small">{h(v['title'])}</p>''' if v else ''
-    more = [x for x in groups[g['category']] if x is not g][:4]
+    more = [x for s in g['next'] for x in guides if x['slug'] == s] if g.get('next') else [x for x in groups[g['category']] if x is not g][:4]
     article = {'@context': 'https://schema.org', '@type': 'Article', 'headline': g['seo_title'], 'description': g['description'], 'dateModified': str(g['updated']), 'image': SITE + '/assets/social.png', 'author': PERSON, 'publisher': PERSON, 'mainEntityOfPage': SITE + g['url']}
     data = [article, crumbs(('Guides', '/'), (cat, f"/{g['category']}/"), (g['title'], g['url']))]
     if v: data.append({'@context': 'https://schema.org', '@type': 'VideoObject', 'name': v['title'], 'description': g['description'], 'thumbnailUrl': f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", 'uploadDate': str(v['date']), 'embedUrl': f"https://www.youtube.com/embed/{v['id']}"})
