@@ -16,7 +16,7 @@ video:   # leave out if there isn't one
   id: YouTube video id
   title: Title of the video
   date: 2026-01-01
-sources:   # every number in the guide comes from one of these
+sources:   # every number in the guide comes from one of these. Not shown on the site
   Page name: https://example.com
 # placeholder: true   # on the site with stand-in text, but hidden from Google. Remove it once the real text is in
 # draft: true   # keeps it off the site. Preview with: python3 src/build.py --drafts
@@ -29,6 +29,8 @@ sources:   # every number in the guide comes from one of these
 ## Getting there
 
 ## The fight
+
+<!-- Every attack that is dodged by moving gets a ```mechanic diagram. See CLAUDE.md. -->
 
 ## Loot
 

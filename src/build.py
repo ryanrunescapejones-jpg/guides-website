@@ -7,6 +7,7 @@ Every guide is checked first. If one breaks the format, the build stops and says
 import datetime, glob, json, os, re, shutil, struct, sys
 from html import escape as h
 import markdown, yaml
+import diagram
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 SITE, OUT = 'https://guides.10boot.com', '../site'
 MAIN, CLAN = 'https://10boot.com/', 'https://bootcamp.10boot.com/'
@@ -49,15 +50,24 @@ def read(path):
     if [x for x in heads if x in want] != want: bad.append('it needs these ## sections, in this order: ' + ', '.join(want))
     if len(heads) > 9: bad.append(f'{len(heads)} sections is too many to scan, the limit is 9')
     if re.search(r'^# ', body, re.M): bad.append('use ## and ### for headings, the title already is the main heading')
-    words = len(re.sub(r'[|#*\-]+|\{icon:\w+\}', ' ', body).split())
+    diagrams = []
+    def draw(m):
+        d, wrong = diagram.parse(m[1])
+        bad.extend(wrong)
+        if wrong: return ''
+        diagrams.append(d)
+        return diagram.html(d, f"/diagrams/{slug}-{d['name']}")
+    body = re.sub(r'^```mechanic\n(.*?)^```$', draw, body, flags=re.M | re.S)
+    words = len(re.sub(r'<figure.*?</figure>|[|#*\-]+|\{icon:\w+\}', ' ', body).split())
     if words > MAX_WORDS: bad.append(f'{words} words, the limit is {MAX_WORDS}. Cut it down or split it')
     for i in set(re.findall(r'\{icon:(\w+)\}', body) + [g['icon']]):
         if not os.path.exists(f'icons/{i}.png'): bad.append(f'no icon called {i}. Run: python3 src/add_icon.py {i}')
+    if re.search(r'up to \d', str(g['glance'].get('Max hit', '')) + ''.join(re.findall(r'^\|.*\| *(up to \d+) *\|', body, re.M | re.I)), re.I): bad.append('a max hit is just the number, without "up to"')
     if bad: return None, bad
     md = markdown.Markdown(extensions=['tables', 'toc', 'sane_lists'], extension_configs={'toc': {'toc_depth': '2-3'}})
     html = md.convert(re.sub(r'\{icon:(\w+)\}', lambda m: png(m[1], 1), body))
     html = html.replace('<table>', '<div class="tbl"><table>').replace('</table>', '</table></div>').replace('<th>', '<th scope="col">')
-    return dict(g, slug=slug, url=f'/{slug}/', html=html, toc=md.toc_tokens, body=body), []
+    return dict(g, slug=slug, url=f'/{slug}/', html=html, toc=md.toc_tokens, body=body, diagrams=diagrams), []
 
 inline = lambda s: re.sub(r'^<p>|</p>$', '', markdown.markdown(s))
 btn = lambda text, url, cls='': f'<a class="btn rs {cls}" href="{url}">{text}</a>'
@@ -76,7 +86,9 @@ if errors: sys.exit('Not built. Please fix:\n- ' + '\n- '.join(errors))
 guides.sort(key=lambda g: (g['updated'], g['slug']), reverse=True)
 groups = {c: [g for g in guides if g['category'] == c] for c in CATEGORIES}
 groups = {c: gs for c, gs in groups.items() if gs}
-shutil.rmtree(OUT, ignore_errors=True); shutil.copytree('assets', OUT + '/assets'); shutil.copytree('icons', OUT + '/icons')
+shutil.rmtree(OUT, ignore_errors=True); shutil.copytree('assets', OUT + '/assets'); shutil.copytree('icons', OUT + '/icons'); os.makedirs(OUT + '/diagrams')
+for g in guides:
+    for d in g['diagrams']: diagram.render(d, f"{OUT}/diagrams/{g['slug']}-{d['name']}")
 urls = []
 
 def write(path, title, desc, body, index=True, data=None, updated=None, kind='website', here=None):
@@ -114,7 +126,6 @@ for g in guides:
     toc = ''.join(f'<li><a href="#{t["id"]}">{t["name"]}</a>' + ('<ul>' + ''.join(f'<li><a href="#{c["id"]}">{c["name"]}</a></li>' for c in t['children']) + '</ul>' if t['children'] and t['name'] != 'Common questions' else '') + '</li>' for t in g['toc'])
     if v: toc += '<li><a href="#video">Watch the video</a></li>'
     video = f'''<h2 id="video">Watch the video</h2><a class="video" href="https://www.youtube.com/watch?v={v['id']}" data-embed="https://www.youtube-nocookie.com/embed/{v['id']}?autoplay=1" data-title="{h(v['title'])}" aria-label="Play {h(v['title'])}"><img src="https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg" alt="" loading="lazy"><span class="play rs">Play</span></a><p class="small">{h(v['title'])}</p>''' if v else ''
-    sources = ' Sources: ' + ', '.join(f'<a href="{h(u)}">{h(n)}</a>' for n, u in g['sources'].items()) + '.' if g.get('sources') else ''
     more = [x for x in groups[g['category']] if x is not g][:4]
     article = {'@context': 'https://schema.org', '@type': 'Article', 'headline': g['seo_title'], 'description': g['description'], 'dateModified': str(g['updated']), 'image': SITE + '/assets/social.png', 'author': PERSON, 'publisher': PERSON, 'mainEntityOfPage': SITE + g['url']}
     data = [article, crumbs(('Guides', '/'), (cat, f"/{g['category']}/"), (g['title'], g['url']))]
@@ -127,9 +138,9 @@ for g in guides:
 <p class="lede">{inline(g['intro'])}</p>
 <section class="short"><h2>The short version</h2><ul>{''.join(f'<li>{inline(s)}</li>' for s in g['short'])}</ul></section>
 {g['html']}{video}
-<p class="small src">Updated <time datetime="{g['updated']}">{day(g['updated'])}</time>.{sources}</p></article>
+<p class="small src">Updated <time datetime="{g['updated']}">{day(g['updated'])}</time>.</p></article>
 <div class="after"><section class="panel stuck"><div><h2>Still stuck?</h2><p>Open a Get Help ticket in our Discord and someone will teach you 1-on-1, for free.</p></div>{btn('Join our Discord', DISCORD)}</section>
-{f'<section class="panel"><h2 class="title">More {cat.lower()}</h2><ul class="cards">{"".join(map(card, more))}</ul></section>' if more else ''}</div></div>''',
+{f'<section class="panel"><h2 class="title">Try This Next</h2><ul class="cards">{"".join(map(card, more))}</ul></section>' if more else ''}</div></div>''',
           index=ready(g), data=data if ready(g) else None, updated=g['updated'], kind='article', here=g['category'])
 
 for c, gs in groups.items():

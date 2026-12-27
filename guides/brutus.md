@@ -15,7 +15,7 @@ glance:
   Combat level: 30
   Hitpoints: 58
   Weak to: Earth spells
-  Max hit: 3 normal, up to 19 special
+  Max hit: 3 normal, 19 special
 short:
   - Do **The Ides of Milk** first. It's the only thing you need.
   - Use Melee, Ranged or Magic, and bring **as much food as you can fit**.
@@ -79,8 +79,8 @@ You'll be avoiding most of the damage here by using movement.
 | Attack | Max hit | What to do |
 |---|---|---|
 | Normal attack | 3 | {icon:protectFromMelee} Eat through it, or use Protect from Melee |
-| Snort (ground slam) | Up to 19 | Step back one tile |
-| Growl (charge) | Up to 19 | Run three tiles to the side |
+| Snort (ground slam) | 19 | Step back one tile |
+| Growl (charge) | 19 | Run three tiles to the side |
 
 ### Normal attacks
 
@@ -92,6 +92,21 @@ If you have 43 Prayer, Protect from Melee protects against all damage from the n
 
 The snort is a ground slam that you need to step back for.
 
+```mechanic
+name: snort
+alt: Brutus snorts at tick 0. The player steps back one tile, the three tiles in front of Brutus are hit at tick 4, then the player steps back in.
+grid: [7, 6]
+boss: {icon: beef, size: 3, at: [2, 0]}
+player: [3, 3]
+ticks:
+  - {text: He snorts, say: "*snorts*", warn: [[2, 3], [3, 3], [4, 3]]}
+  - {text: Step back one tile, player: [3, 4], warn: [[2, 3], [3, 3], [4, 3]]}
+  - {text: Wait, warn: [[2, 3], [3, 3], [4, 3]]}
+  - {text: Wait, warn: [[2, 3], [3, 3], [4, 3]]}
+  - {text: Puff of smoke, hit: [[2, 3], [3, 3], [4, 3]], smoke: true}
+  - {text: Click back on him, player: [3, 3]}
+```
+
 1. As soon as you see that snort, click **one tile behind your character**.
 2. Brutus will stomp on the ground in front of him. **Wait for the big puff of smoke** to appear.
 3. Click back on the boss.
@@ -101,6 +116,20 @@ You'll avoid all damage if you do this right.
 ### The growl: sidestep
 
 He's going to charge directly at you. Run **three tiles out of the way**, to the side.
+
+```mechanic
+name: growl
+alt: Brutus growls at tick 0. The player runs three tiles to the side, Brutus charges four tiles forward at tick 3 and misses, then the player attacks again.
+grid: [8, 7]
+boss: {icon: beef, size: 3, at: [2, 0]}
+player: [3, 3]
+ticks:
+  - {text: He growls, say: "*growls*", warn: [[2, 3], [3, 3], [4, 3], [2, 4], [3, 4], [4, 4], [2, 5], [3, 5], [4, 5], [2, 6], [3, 6], [4, 6]]}
+  - {text: Run to the side, player: [5, 3], warn: [[2, 3], [3, 3], [4, 3], [2, 4], [3, 4], [4, 4], [2, 5], [3, 5], [4, 5], [2, 6], [3, 6], [4, 6]]}
+  - {text: Three tiles is safe, player: [6, 3], warn: [[2, 3], [3, 3], [4, 3], [2, 4], [3, 4], [4, 4], [2, 5], [3, 5], [4, 5], [2, 6], [3, 6], [4, 6]]}
+  - {text: He charges past, boss: [2, 4], hit: [[2, 3], [3, 3], [4, 3], [2, 4], [3, 4], [4, 4], [2, 5], [3, 5], [4, 5], [2, 6], [3, 6], [4, 6]]}
+  - {text: Click back on him, player: [5, 4]}
+```
 
 ### New to tiles and movement?
 

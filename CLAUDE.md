@@ -7,11 +7,11 @@ Text guides for Old School RuneScape that should rank in Google. Wiki-like in la
 Whenever a guide is written in the project, it is published here too:
 
 1. Copy `guides/_template.md` to `guides/<web-address>.md` and fill in everything. `guides/scurrius.md` is the model.
-2. Look up every number (levels, max hits, drop rates) and list the pages used under `sources`. Say what couldn't be confirmed instead of guessing.
+2. Look up every number (levels, max hits, drop rates) and list the pages used under `sources`. They are a record for whoever edits the guide and aren't shown on the site. Say what couldn't be confirmed instead of guessing.
 3. If 10Boot has a video on the subject, add it under `video` and keep the advice consistent with it. The videos are in `src/data/feed.json` of the 10boot-website repository.
 4. Link to other guides where it helps, as `[Scurrius](/scurrius/)`, and add a link back from those.
 5. Run `pip install -r requirements.txt` and `python3 src/build.py`. It stops with a list of fixes if the format is broken.
-6. Commit to `main`. GitHub publishes it. The menu, home page, category page, Contents list, sitemap and Google data are all made from the guide file.
+6. Commit to `main`. GitHub publishes it. The menu, home page, category page, Contents list, sitemap, mechanic diagrams and Google data are all made from the guide file.
 
 Changing a guide: update the text and the `updated` date. Don't rename the file, because that changes its web address.
 
@@ -24,3 +24,26 @@ Changing a guide: update the text and the `updated` date. Don't rename the file,
 - Recommend. Give one starter choice and one upgrade, not a list of eight.
 - Leave out what doesn't change what the reader does.
 - Own words. The OSRS Wiki's text is licensed, so use it for facts and link to it.
+- A max hit is just the number, never "up to". A guaranteed hit says "Always".
+
+## Mechanic diagrams
+
+Every attack that is dodged by moving gets a diagram, right under its heading. The game is ticks and a grid, so the diagram shows exactly that: a looping GIF with one step per tick. The build draws it from a block in the guide, such as this one, cut short from `guides/brutus.md`:
+
+    ```mechanic
+    name: snort
+    alt: What happens, in a sentence, for people who can't see it.
+    grid: [7, 6]
+    boss: {icon: beef, size: 3, at: [2, 0]}
+    player: [3, 3]
+    ticks:
+      - {text: He snorts, say: "*snorts*", warn: [[2, 3], [3, 3], [4, 3]]}
+      - {text: Step back one tile, player: [3, 4], warn: [[2, 3], [3, 3], [4, 3]]}
+      - {text: Puff of smoke, hit: [[2, 3], [3, 3], [4, 3]], smoke: true}
+    ```
+
+- Tiles are `[across, down]`, counted from 0 at the top left. A boss's `at` is its top left tile, and `size` is how many tiles wide it is.
+- Each line under `ticks` is one game tick, starting at tick 0. `text` is the caption. Give `player` or `boss` a new tile to move them; otherwise they stay put.
+- `warn` marks tiles about to be hit, `hit` marks them being hit, `smoke` adds smoke and `say` is the text above the boss.
+- Look up the boss's size, the tiles hit and the number of ticks. Players move one tile a tick walking and two running.
+- Preview with `python3 src/build.py --drafts`. It stops if the player is standing on a tile that gets hit.
