@@ -21,6 +21,7 @@ Changing a guide: update the text and the `updated` date. Don't rename the file,
 
 - When a boss guide is added, its "Read the Guide" button appears by itself if the file name is in that boss's `guides` in `bosses.js`. Add the video there too, as `v`.
 - Skilling bosses (Wintertodt, Tempoross and Zalcano) are left out on purpose.
+- `group: 1` in `bosses.js` marks group content, which gets 10Boot's line about finding a group on Discord. Guides use `group: true`, and raids always get it. The words are `GROUP` in `src/build.py`.
 - A boss counts from 10 kills, or 1 if it has `once`. The page doesn't explain how the bars are worked out, on purpose.
 
 ## Home page menu
