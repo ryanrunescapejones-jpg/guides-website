@@ -32,7 +32,8 @@ function show(){
   const r=recommend(BOSSES,SKILLS,player);
   $('out').hidden=false;$('who').textContent=player.name;
   $('where').textContent=`Combat level ${player.combat}. Stats from ${player.when}. `;
-  if(player.old) $('where').append(ask('Get the latest',player.name));
+  if(player.old) $('where').append(ask('Get the latest',player.name),' ');
+  $('where').append(forget);
   $('skills').replaceChildren(...SKILLS.map(s=>{const n=r.percent[s.id], bar=el('div',{className:'meter',role:'meter',ariaLabel:s.name,ariaValueMin:0,ariaValueMax:100,ariaValueNow:n},el('i'));
     bar.firstChild.style.width=n+'%';
     return el('li',{},el('img',{src:`sprites/skill-${s.id}.png`,alt:''}),el('span',{className:'rs name',textContent:s.name}),el('span',{className:'rs pc',textContent:n+'%'}),bar,el('p',{textContent:ABOUT[s.id]}));}));
@@ -55,6 +56,12 @@ function load(d){
   show();drawTicks();$('msg').textContent='';
 }
 const ask=(text,name)=>{const b=el('button',{type:'button',className:'link',textContent:text});b.onclick=()=>lookup(name,'POST',true);return b;};
+// The name and ticks are only kept on this device. This clears them, as the privacy page says it does.
+const forget=el('button',{type:'button',className:'link',textContent:'Forget my name'});
+forget.onclick=()=>{
+  try{Object.keys(localStorage).filter(k=>k.startsWith('bossfinder:')).forEach(k=>localStorage.removeItem(k));}catch{}
+  player=null;$('out').hidden=true;$('name').value='';scrollTo({top:0,behavior:'instant'});$('name').focus();
+};
 let turn=0;
 async function lookup(name,method='GET',jump=false){
   const mine=++turn, msg=$('msg');msg.className='msg';msg.textContent=method==='POST'?'Reading the hiscores…':'Looking you up…';$('go').disabled=true;
