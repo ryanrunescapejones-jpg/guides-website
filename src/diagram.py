@@ -10,13 +10,14 @@ TICK_MS = 600                           # a real game tick
 MOVE_STEPS, MOVE_MS = 5, 30             # frames of movement at the start of a tick
 SIDE = 112                              # width of the prayer sidebar
 PRAYERS = {'magic': ('protectFromMagic', 'Magic'), 'ranged': ('protectFromMissiles', 'Ranged'), 'melee': ('protectFromMelee', 'Melee')}
-SHOTS = {'lightning': 'magic', 'cheese': 'ranged'}      # projectile, prayer that blocks it
+SHOTS = {'lightning': 'magic', 'cheese': 'ranged', 'redorb': 'magic', 'rock': 'ranged'}      # projectile, prayer that blocks it
 FLIGHT_STEPS = 6                        # frames per tick while a projectile is in the air
 SPEEDS = [('Full', '-full', 1), ('Half', '', 2), ('1/4', '-quarter', 4)]   # button, end of the file name, times slower
 DEFAULT = 'Half'
 FLOORS = {'grass': ([(74, 92, 44), (69, 86, 41)], (52, 66, 31)), 'stone': ([(98, 92, 82), (91, 85, 76)], (68, 63, 55))}   # tile colours, line between them
 STONE, INK, ORANGE, YELLOW, WHITE = (58, 51, 41), (0, 0, 1), (255, 152, 31), (255, 255, 0), (255, 255, 255)
-WARN, HIT, SAFE = (214, 84, 40, 120), (230, 24, 16, 205), (0, 255, 255)
+WARN, HIT, SAFE, GLOW = (214, 84, 40, 120), (230, 24, 16, 205), (0, 255, 255), (255, 226, 90, 150)
+POISON, WAVE, GONE = (70, 168, 48, 170), (40, 120, 220, 215), (18, 15, 12)
 here = os.path.dirname(os.path.abspath(__file__))
 font = ImageFont.truetype(os.path.join(here, 'assets/plain12.woff2'), 32)
 
@@ -32,24 +33,35 @@ def parse(text):
     missing = [k for k in ('name', 'alt', 'grid', 'boss', 'player', 'ticks') if not (d or {}).get(k)]
     if missing: return None, ['a mechanic block is missing: ' + ', '.join(missing)]
     bad, (w, h), size = [], d['grid'], d['boss']['size']
-    boss, player = d['boss']['at'], d['player']
+    boss, player, cut = d['boss']['at'], d['player'], d['boss'].get('cut')     # cut: a boss too big for the grid, partly off its edge
     inside = lambda x, y, s=1: 0 <= x and 0 <= y and x + s <= w and y + s <= h
     if not os.path.exists(os.path.join(here, f"icons/{d['boss']['icon']}.png")): bad.append(f"no icon called {d['boss']['icon']}")
     if d.get('floor', 'grass') not in FLOORS: bad.append('floor must be one of: ' + ', '.join(FLOORS))
     if not 5 <= w <= 9 or not 5 <= h <= 9: bad.append('grid must be 5 to 9 tiles each way')
     d['side'] = any(t.get('pray') for t in d['ticks'])
-    steps, shots, pray, adds = [], [], None, []
+    steps, shots, pray, adds, props, poison, gaps = [], [], None, [], {}, [], []
+    for i in {x['icon'] for x in d.get('props', {}).values()}:
+        if not os.path.exists(os.path.join(here, f'icons/{i}.png')): bad.append(f'no icon called {i}')
     kind = d.get('adds')
-    for i in ([kind['icon'], f"hitsplat{kind['hp']}"] if kind else []):
+    for i in ([kind['icon']] + ([f"hitsplat{kind['hp']}"] if kind.get('hp') is not None else []) if kind else []):
         if not os.path.exists(os.path.join(here, f'icons/{i}.png')): bad.append(f'no icon called {i}')
     for n, t in enumerate(d['ticks']):
         boss, player = t.get('boss', boss), t.get('player', player)
-        hit, warn, pray = t.get('hit', []), t.get('warn', []), t.get('pray', pray)
+        hit, warn, glow, pray = t.get('hit', []), t.get('warn', []), t.get('glow', []), t.get('pray', pray)
         if d['side'] and pray not in PRAYERS: bad.append(f'tick {n}: pray must be one of: ' + ', '.join(PRAYERS))
+        props, poison, gaps, wave = t.get('props', props), t.get('poison', poison), t.get('gaps', gaps), t.get('wave', [])   # the first three stay until changed
+        solid = []
+        for k, places in props.items():
+            if k not in d.get('props', {}): bad.append(f'tick {n}: say what the prop {k} is at the top of the block'); continue
+            size_of = d['props'][k].get('size', 1)
+            if not all(inside(*c, size_of) for c in places): bad.append(f'tick {n}: a prop is outside the grid')
+            solid += [[x + i, y + j] for x, y in places for i in range(size_of) for j in range(size_of)]
+        if player in solid + poison + gaps + wave: bad.append(f'tick {n}: the player is standing on a prop, poison, a gap or a wave')
         adds, kill, aura = t.get('adds', adds), t.get('kill', []), t.get('aura')
         if (adds or kill) and not kind: bad.append(f'tick {n}: say what the adds are at the top of the block')
         elif not all(a is None or inside(*a, kind['size']) for a in adds): bad.append(f'tick {n}: an add is outside the grid')
         if any(i >= len(adds) or adds[i] is None for i in kill): bad.append(f'tick {n}: kill names an add that is not there')
+        if kill and kind and kind.get('hp') is None: bad.append(f'tick {n}: kill needs the hp of the adds')
         if aura and aura not in AURAS: bad.append(f'tick {n}: aura must be one of: ' + ', '.join(AURAS))
         elif aura and pray != SHOTS[aura]: bad.append(f'tick {n}: the {aura} aura needs Protect from {SHOTS[aura].title()}')
         if t.get('shoot'):
@@ -58,10 +70,10 @@ def parse(text):
             else: shots.append(dict(shot, end=n + shot['ticks']))
         if not t.get('text'): bad.append(f'tick {n} needs a text')
         elif font.getlength(t['text']) > width(d) - 16: bad.append(f"tick {n}: \"{t['text']}\" is too wide for the diagram")
-        if not inside(*player) or not inside(*boss, size): bad.append(f'tick {n}: someone is standing outside the grid')
-        if not all(inside(*c) for c in hit + warn): bad.append(f'tick {n}: a marked tile is outside the grid')
+        if not inside(*player) or not cut and not inside(*boss, size): bad.append(f'tick {n}: someone is standing outside the grid')
+        if not all(inside(*c) for c in hit + warn + glow + poison + gaps + wave): bad.append(f'tick {n}: a marked tile is outside the grid')
         if player in hit: bad.append(f'tick {n}: the player is standing on a tile that gets hit')
-        steps.append(dict(t, boss=boss, player=player, hit=hit, warn=warn, pray=pray, adds=adds, kill=kill, aura=aura))
+        steps.append(dict(t, boss=boss, player=player, hit=hit, warn=warn, glow=glow, props=props, poison=poison, gaps=gaps, wave=wave, pray=pray, adds=adds, kill=kill, aura=aura))
         adds = [None if i in kill else a for i, a in enumerate(adds)]
     for s in shots:
         if s['end'] >= len(steps): bad.append(f"the {s['what']} from tick {s['start']} lands after the last tick")
@@ -76,6 +88,10 @@ def projectile(draw, what, x, y, flip):
     """Chunky pixels, 4 to a game pixel, centred on x, y."""
     if what == 'lightning':
         rows, colours = ['..ab.', '.ab..', 'ab...', 'abbba', '..aba', '..ba.', '.ba..', 'ba...'], {'a': (74, 160, 255), 'b': (222, 244, 255)}
+    elif what == 'redorb':
+        rows, colours = ['.aaa.', 'abbaa', 'abaaa', 'aaaaa', '.aaa.'], {'a': (206, 26, 20), 'b': (255, 176, 150)}
+    elif what == 'rock':
+        rows, colours = ['.abb.', 'abbba', 'bbbac', 'abacc', '.acc.'], {'a': (140, 134, 126), 'b': (186, 180, 170), 'c': (92, 87, 80)}
     else:
         rows, colours = ['.aba.', 'abbca', 'bbcbb', 'acbba', '.aba.'], {'a': (74, 118, 28), 'b': (136, 190, 48), 'c': (206, 232, 96)}
     if flip: rows = [row[::-1] for row in rows]
@@ -126,16 +142,25 @@ def frame(d, n, boss, player, adds, landed, part=0):
     tiles, line = FLOORS[d.get('floor', 'grass')]
     for x in range(w):
         for y in range(h): draw.rectangle(box(x, y), tiles[(x + y) % 2], line)
+    for key, colour in (('gaps', GONE), ('poison', POISON), ('wave', WAVE)):
+        for c in step[key]: draw.rectangle(box(*c), colour)
+    for c in step['glow']: draw.rectangle(box(*c), GLOW)
     for c in step['warn']: draw.rectangle(box(*c), WARN)
     if landed:
         for c in step['hit']: draw.rectangle(box(*c), HIT)
-    draw.rectangle(box(*boss, size), (0, 0, 0, 70), ORANGE, 3)
-    icon = Image.open(os.path.join(here, f"icons/{d['boss']['icon']}.png")).convert('RGBA')
-    k = max(1, size * TILE * 9 // 10 // max(icon.size)); icon = icon.resize((icon.width * k, icon.height * k), Image.NEAREST)
-    x, y = box(*boss, size)[:2]
-    x, y = x + (size * TILE - icon.width) // 2, y + (size * TILE - icon.height) // 2
-    if step['aura']: aura(im, draw, step['aura'], icon, k, x, y, int(part * FLIGHT_STEPS))
-    im.paste(icon, (x, y), icon)
+    if not step.get('gone'):             # gone: true takes the boss away for a tick
+        draw.rectangle(box(*boss, size), (0, 0, 0, 70), ORANGE, 3)
+        icon = Image.open(os.path.join(here, f"icons/{d['boss']['icon']}.png")).convert('RGBA')
+        k = max(1, size * TILE * 9 // 10 // max(icon.size)); icon = icon.resize((icon.width * k, icon.height * k), Image.NEAREST)
+        x, y = box(*boss, size)[:2]
+        x, y = x + (size * TILE - icon.width) // 2, y + (size * TILE - icon.height) // 2
+        if step['aura']: aura(im, draw, step['aura'], icon, k, x, y, int(part * FLIGHT_STEPS))
+        im.paste(icon, (x, y), icon)
+    for name, places in step['props'].items():
+        s = d['props'][name].get('size', 1); art = Image.open(os.path.join(here, f"icons/{d['props'][name]['icon']}.png")).convert('RGBA')
+        k = max(1, s * TILE // max(art.size)); art = art.resize((art.width * k, art.height * k), Image.NEAREST)
+        for c in places:
+            x, y = box(*c, s)[:2]; im.paste(art, (x + (s * TILE - art.width) // 2, y + (s * TILE - art.height) // 2), art)
     for a in adds:
         if a:
             s = d['adds']['size']; art = Image.open(os.path.join(here, f"icons/{d['adds']['icon']}.png")).convert('RGBA')
@@ -163,6 +188,7 @@ def frame(d, n, boss, player, adds, landed, part=0):
     if d['side']: sidebar(im, draw, w * TILE, y0, h * TILE, pray, pray != before)
     if step.get('say'):
         x, y = box(*boss, size)[:2]; label(draw, (x + size * TILE // 2, y + 24), step['say'], YELLOW, 'mm')
+    draw.rectangle((0, y0 + h * TILE, width(d), im.height), STONE)      # covers what hangs over the edge of a cut boss
     draw.rectangle((0, y0 + h * TILE, width(d), y0 + h * TILE + 1), INK)
     if y0:
         draw.rectangle((0, 0, width(d), y0 - 1), STONE); draw.rectangle((0, y0 - 2, width(d), y0 - 1), INK)
@@ -188,7 +214,7 @@ def render(d, path):
         for i in range(count): frames.append(frame(d, n, s['boss'], s['player'], s['adds'], True, 1 - left / TICK_MS * (1 - i / count))); times.append(left // count)
         was = now
     times[-1] += TICK_MS                # a pause before it starts again
-    key = next((i for i, s in enumerate(d['steps']) if s['hit']), len(d['steps']) - 1)
+    key = next((i for i, s in enumerate(d['steps']) if s['hit'] or s['wave']), len(d['steps']) - 1)
     if d['shots']: key = next((i for i, s in enumerate(d['steps']) if s['aura']), d['shots'][0]['end'] - 1)   # the aura or projectile, with the right prayer on
     s = d['steps'][key]
     frame(d, key, s['boss'], s['player'], s['adds'], True, .5 if d['shots'] else 0).save(path + '.png')

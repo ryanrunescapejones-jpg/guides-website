@@ -246,6 +246,10 @@ Yes, in the public room. He has three times the Hitpoints there, and only one pl
 
 Nothing in particular, so use whichever combat style you like. A rat bone weapon is the real upgrade.
 
+### Where can I use prayer switching next?
+
+In your first raid. Entry mode [Tombs of Amascut](/tombs-of-amascut/) uses the same skill.
+
 ### What happens if I die?
 
 Your grave appears next to Historian Aldo, just outside the lair.
