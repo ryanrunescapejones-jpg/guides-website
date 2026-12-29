@@ -59,25 +59,47 @@ New to prayer switching? Practise at [Scurrius](/scurrius/) first.
 
 ## Gear
 
-You're better off with fewer switches and more supplies. This is my minimum setup for a learner:
+You're better off with fewer switches and more supplies. A good starting point is **mixed hide for Melee and Ranged**, and **bloodbark for Magic**. That way you only swap your top and legs for one style.
 
-| Style | Weapon and off-hand | Armour |
-|---|---|---|
-| Ranged | {icon:dragonCrossbow} Dragon crossbow, diamond bolts (e) and book of law | Mixed hide top, legs and boots |
-| Melee | {icon:arkanBlade} Arkan blade and dragon defender | The same mixed hide |
-| Magic | {icon:tridentOfTheSeas} Trident of the seas and book of darkness | Bloodbark body and legs |
+| Slot | Melee | Ranged | Magic |
+|---|---|---|---|
+| Weapon | {icon:arkanBlade} Arkan blade | {icon:dragonCrossbow} Dragon crossbow, diamond bolts (e) | {icon:tridentOfTheSeas} Trident of the seas |
+| Off-hand | {icon:dragonDefender} Dragon defender | {icon:bookOfLaw} Book of law | {icon:bookOfDarkness} Book of darkness |
+| Top | {icon:mixedHideTop} Mixed hide top | {icon:mixedHideTop} Mixed hide top | {icon:bloodbarkBody} Bloodbark body |
+| Legs | {icon:mixedHideLegs} Mixed hide legs | {icon:mixedHideLegs} Mixed hide legs | {icon:bloodbarkLegs} Bloodbark legs |
+| Cape | {icon:fireCape} Fire cape | {icon:avasAccumulator} Ava's accumulator | {icon:zamorakCape} God cape |
 
-Swap your cape too. Leave everything else on: **helm of Neitiznot, amulet of glory, Barrows gloves** and any ring. A lightbearer goes absolutely crazy here if you can afford one.
+**Never take these off:** helm of Neitiznot, amulet of glory, Barrows gloves, mixed hide boots and any ring. A lightbearer goes absolutely crazy here if you can afford one.
 
-**No Arkan blade?** It comes from The Final Dawn quest, and the special attack is cracked. If not, a dragon sword will do just fine.
+**What levels is that?** 60 Attack, 64 Ranged, 75 Magic and 60 Defence. The Keris partisan below needs 65 Attack.
 
-### Inventory
+The Arkan blade comes from The Final Dawn quest, and the special attack is absolutely cracked.
 
-- **Dragon dagger.** Non-negotiable. You'll see why at the Wardens.
-- **Keris partisan**, for Kephri. You get one from the quest.
-- 1 ranging potion and 1 super combat potion
-- The best venom cure you can afford. Sanfew serum also restores prayer.
-- Fill the rest with Saradomin brews and super restores.
+### Example inventory
+
+This is the bare minimum, if you walk in wearing your Ranged gear:
+
+```inventory
+- [arkanBlade, Arkan blade, 1]
+- [dragonDefender, dragon defender, 1]
+- [fireCape, fire cape, 1]
+- [dragonDagger, dragon dagger, 1]
+- [tridentOfTheSeas, trident of the seas, 1]
+- [bookOfDarkness, book of darkness, 1]
+- [zamorakCape, god cape, 1]
+- [kerisPartisan, Keris partisan, 1]
+- [bloodbarkBody, bloodbark body, 1]
+- [bloodbarkLegs, bloodbark legs, 1]
+- [rangingPotion4, ranging potion, 1]
+- [superCombatPotion4, super combat potion, 1]
+- [sanfewSerum4, Sanfew serum, 1]
+- [superRestore4, super restores, 5]
+- [saradominBrew4, Saradomin brews, 10]
+```
+
+- The **dragon dagger** is non-negotiable. You'll see why at the Wardens.
+- The **Keris partisan** is for Kephri. You get one from the quest.
+- The **Sanfew serum** is for venom, and it restores prayer too. Any venom cure will do.
 
 ## Getting there
 
@@ -96,9 +118,9 @@ Do the four paths in any order. Beating a boss restores your health and prayer. 
 **The boss.** Akkha protects against the style he's attacking with. **Pray the same as him, and attack with something else.**
 
 - **Memory blast:** Simon says. Four corners light up in an order. Remember it, then stand in each one as it comes round.
-- **Trailing orbs:** you turn black. **Stand completely still** and nothing spawns.
-- **Detonate:** groups only. You turn white, so don't line up with anyone.
-- **Clones:** when he's invulnerable, kill a clone in one corner, then fight him in that corner. This happens four times.
+- **You change colour:** just **stand completely still**. Black means orbs spawn behind you when you move. White means you're about to explode. Same answer for both.
+- **In a group?** Stay stacked together on the same tile at all times. That way the explosion does nothing.
+- **Clones:** when he's invulnerable, kill **one solid blue clone**, then fight him in that corner. You can't hurt the faded green and white ones. This happens four times.
 
 ```mechanic
 name: memory
@@ -137,7 +159,7 @@ Matching pairs is always last. Find the same symbol on both boards.
 **The boss.** Equip your **Keris partisan** and break her shield.
 
 - **Fireball:** a shadow appears under you. Move one tile and carry on.
-- **Dung:** flies buzz around you, then you get knocked back. Stand in the **same corner** each time so the dung stacks up.
+- **Dung:** flies buzz around you, then you get knocked back. The dung **blocks off sections of the arena**. Stand in the same corner each time so it piles up in one place.
 - **Eggs:** don't stand next to them. If little scarabs hatch, pray Ranged.
 
 ```mechanic
@@ -156,12 +178,12 @@ ticks:
   - {"text": "Keep attacking"}
 ```
 
-Each time her shield breaks, deal with her scarabs:
+Each time her shield breaks, her scarabs turn up:
 
-1. **First time:** pray Ranged and kill the spitting scarab.
-2. **Second time:** kill the **arcane scarab** first, or it charges a huge Magic hit. Then the soldier scarab, with Protect from Melee.
+1. **First time:** kill the spitting scarab.
+2. **Second time:** kill the **arcane scarab** first, or it charges a huge Magic hit. Then kill the soldier scarab.
 
-Ignore the little ones healing her for now. When her health bar turns green, down her once more.
+**What to pray:** Melee if the soldier scarab is on you, Ranged the rest of the time. **Always ignore the little scarabs.** When her health bar turns green, down her once more.
 
 ### Path of Crondis: Zebak
 
@@ -169,20 +191,20 @@ Ignore the little ones healing her for now. When her health bar turns green, dow
 
 **The boss.** Wear your Ranged gear and stay out of melee range. Keep each prayer up **until it actually hits you**.
 
-- **Red orbs:** pray Magic.
+- **Red jugs:** pray Magic.
 - **Grey rocks:** pray Ranged.
 
 ```mechanic
 name: zebak-prayers
-alt: Zebak fires red orbs and the player keeps Protect from Magic on until they hit for 0. Then he fires a grey rock and the player keeps Protect from Missiles on until it hits for 0.
+alt: Zebak fires a red jug and the player keeps Protect from Magic on until it hits for 0. Then he fires a grey rock and the player keeps Protect from Missiles on until it hits for 0.
 floor: stone
 count: false
 grid: [9, 7]
 boss: {"icon": "zebo", "size": 9, "at": [-5, -1], "cut": true}
 player: [8, 3]
 ticks:
-  - {"text": "Red orbs: Magic", "pray": "magic", "shoot": {"what": "redorb", "ticks": 2}}
-  - {"text": "Red orbs: Magic"}
+  - {"text": "Red jug: Magic", "pray": "magic", "shoot": {"what": "redjug", "ticks": 2}}
+  - {"text": "Red jug: Magic"}
   - {"text": "0! Ready for the next"}
   - {"text": "0! Ready for the next"}
   - {"text": "Grey rock: Ranged", "pray": "ranged", "shoot": {"what": "rock", "ticks": 2}}
@@ -191,7 +213,7 @@ ticks:
   - {"text": "0! Ready for the next"}
 ```
 
-**The roar** is the lethal one. Zebak throws out jugs and rocks. Push a jug at a rock to clear the venom around it, then **stand right behind it**. If the jug's going to miss, hit it while it's moving and it'll burst.
+**The roar** is the lethal one. Zebak throws out water jugs and rocks. Push a jug at a rock to clear the venom around it, then **stand right behind it**. If the jug's going to miss, hit it while it's moving and it'll burst.
 
 ```mechanic
 name: roar
@@ -243,12 +265,17 @@ Below 25% health he attacks faster, but the roar and waves stop.
 
 **The puzzle.** Take the **hammer and potions** from the crates first. When a red skull shows, repair the pillars or douse the vents straight away. In a group, one of you sees it and calls it out. If you all turn dark red, stack on one tile.
 
-Kill the baboons as you go. Shoot the shamans and the cursed ones, and keep away from the volatile ones. They explode.
+Kill the baboons as you go:
+
+- **One gets on you?** Pray against whatever it's attacking with.
+- **Shamans:** shoot these first, because they summon more.
+- **Cursed baboons:** don't stand in the trails they leave.
+- **Volatile baboons:** keep away. They explode.
 
 **The boss.** Keep **Protect from Melee** on for the whole fight.
 
 - **Slam:** a shadow spreads out under you. Run out of it.
-- **Falling rock:** move off the shadow, then **stand next to the rock**. It takes the hit when she throws one at you.
+- **Falling rock, then thrown rock:** this is one attack in two parts. First, move off the shadow. Then **stand next to the rock that landed**, because she throws one straight at you and yours takes the hit.
 - **Baboons:** whack them before they open the sarcophagi.
 
 ```mechanic
@@ -269,7 +296,7 @@ ticks:
 
 ```mechanic
 name: falling-rock
-alt: Shadows appear, one of them under the player. The player steps off it. Big rocks land, the player stands next to one, and it breaks when Ba-Ba throws a boulder at the player.
+alt: In part one, shadows appear, one of them under the player, who steps off it before the rocks land. In part two, the player stands next to a big rock, which takes the hit when Ba-Ba throws a rock at the player.
 floor: stone
 count: false
 grid: [9, 9]
@@ -277,20 +304,21 @@ props: {"pile": {"icon": "basalt", "size": 3}}
 boss: {"icon": "babi", "size": 5, "at": [2, 0]}
 player: [4, 5]
 ticks:
-  - {"text": "Shadow under you!", "warn": [[4, 5], [0, 6], [1, 6], [2, 6], [0, 7], [1, 7], [2, 7], [0, 8], [1, 8], [2, 8], [6, 6], [7, 6], [8, 6], [6, 7], [7, 7], [8, 7], [6, 8], [7, 8], [8, 8]]}
-  - {"text": "Move off it", "player": [4, 6], "warn": [[4, 5], [0, 6], [1, 6], [2, 6], [0, 7], [1, 7], [2, 7], [0, 8], [1, 8], [2, 8], [6, 6], [7, 6], [8, 6], [6, 7], [7, 7], [8, 7], [6, 8], [7, 8], [8, 8]]}
-  - {"text": "Rocks land", "hit": [[4, 5]], "props": {"pile": [[0, 6], [6, 6]]}}
-  - {"text": "Stand next to one", "player": [5, 6]}
-  - {"text": "She throws a boulder"}
-  - {"text": "The rock takes the hit", "hit": [[6, 6], [7, 6], [8, 6], [6, 7], [7, 7], [8, 7], [6, 8], [7, 8], [8, 8]], "props": {"pile": [[0, 6]]}, "smoke": true}
+  - {"text": "1. Falling: shadow under you", "warn": [[4, 5], [0, 6], [1, 6], [2, 6], [0, 7], [1, 7], [2, 7], [0, 8], [1, 8], [2, 8], [6, 6], [7, 6], [8, 6], [6, 7], [7, 7], [8, 7], [6, 8], [7, 8], [8, 8]]}
+  - {"text": "1. Move off it", "player": [4, 6], "warn": [[4, 5], [0, 6], [1, 6], [2, 6], [0, 7], [1, 7], [2, 7], [0, 8], [1, 8], [2, 8], [6, 6], [7, 6], [8, 6], [6, 7], [7, 7], [8, 7], [6, 8], [7, 8], [8, 8]]}
+  - {"text": "1. Rocks land", "hit": [[4, 5]], "props": {"pile": [[0, 6], [6, 6]]}}
+  - {"text": "2. Stand next to a rock", "player": [5, 6]}
+  - {"text": "2. Thrown: here it comes", "shoot": {"what": "rock", "ticks": 2, "to": [7, 7]}}
+  - {"text": "2. Thrown: here it comes"}
+  - {"text": "2. Your rock takes the hit", "hit": [[6, 6], [7, 6], [8, 6], [6, 7], [7, 7], [8, 7], [6, 8], [7, 8], [8, 8]], "props": {"pile": [[0, 6]]}, "smoke": true}
   - {"text": "Back on her", "player": [5, 5]}
 ```
 
-**Boulders,** at 66% and 33% health. Put your Ranged gear on, shoot the **cracked** boulder and run through the gap. With a max hit of 25 or more, it breaks in one. Get to Ba-Ba and hit her with melee to end it early.
+**Boulders,** at 66% and 33% health. She knocks you back and rolls rows of boulders at you. Don't worry about racing through to hit her. Put your Ranged gear on, shoot the **cracked** boulder in each row and weave through the gaps. With a max hit of 25 or more, it breaks in one.
 
 ```mechanic
 name: boulders
-alt: A row of five boulders rolls at the player. One is cracked. The player shoots it, runs through the gap it leaves, then reaches Ba-Ba and hits her with melee.
+alt: Rows of five boulders roll at the player, one after another. One boulder in each row is cracked. The player stays at the back, shoots each cracked boulder and steps sideways into the gap it leaves.
 floor: stone
 count: false
 grid: [7, 9]
@@ -298,26 +326,37 @@ props: {"b": {"icon": "petRock"}}
 boss: {"icon": "babi", "size": 5, "at": [1, -2], "cut": true}
 player: [3, 8]
 ticks:
-  - {"text": "She knocks you back", "say": "*screams*", "gaps": [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [0, 8], [6, 0], [6, 1], [6, 2], [6, 3], [6, 4], [6, 5], [6, 6], [6, 7], [6, 8]]}
-  - {"text": "Find the cracked one", "props": {"b": [[1, 3], [2, 3], [3, 3], [4, 3], [5, 3]]}, "glow": [[4, 3]]}
-  - {"text": "Shoot it", "player": [4, 8], "props": {"b": [[1, 4], [2, 4], [3, 4], [4, 4], [5, 4]]}, "glow": [[4, 4]]}
-  - {"text": "Run at the gap", "player": [4, 7], "props": {"b": [[1, 5], [2, 5], [3, 5], [5, 5]]}, "hit": [[4, 5]], "smoke": true}
-  - {"text": "Run through", "player": [4, 6], "props": {"b": [[1, 6], [2, 6], [3, 6], [5, 6]]}}
-  - {"text": "Run through", "player": [4, 4], "props": {"b": [[1, 7], [2, 7], [3, 7], [5, 7]]}}
-  - {"text": "Hit her with melee", "player": [4, 3], "props": {}}
+  - {"text": "She knocks you back", "props": {"b": []}, "gaps": [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [0, 8], [6, 0], [6, 1], [6, 2], [6, 3], [6, 4], [6, 5], [6, 6], [6, 7], [6, 8]], "say": "*screams*"}
+  - {"text": "Shoot the cracked one", "props": {"b": [[1, 3], [2, 3], [3, 3], [4, 3], [5, 3]]}, "glow": [[4, 3]]}
+  - {"text": "Shoot the cracked one", "props": {"b": [[1, 4], [2, 4], [3, 4], [4, 4], [5, 4]]}, "glow": [[4, 4]]}
+  - {"text": "Step into the gap", "props": {"b": [[1, 5], [2, 5], [3, 5], [5, 5]]}, "hit": [[4, 5]], "smoke": true, "player": [4, 8]}
+  - {"text": "Shoot the cracked one", "props": {"b": [[1, 6], [2, 6], [3, 6], [5, 6], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3]]}, "glow": [[2, 3]]}
+  - {"text": "Shoot the cracked one", "props": {"b": [[1, 7], [2, 7], [3, 7], [5, 7], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4]]}, "glow": [[2, 4]]}
+  - {"text": "Step into the gap", "props": {"b": [[1, 8], [2, 8], [3, 8], [5, 8], [1, 5], [3, 5], [4, 5], [5, 5]]}, "hit": [[2, 5]], "smoke": true}
+  - {"text": "Shoot the cracked one", "props": {"b": [[1, 6], [3, 6], [4, 6], [5, 6], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3]]}, "glow": [[3, 3]], "player": [2, 8]}
+  - {"text": "Shoot the cracked one", "props": {"b": [[1, 7], [3, 7], [4, 7], [5, 7], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4]]}, "glow": [[3, 4]]}
+  - {"text": "Step into the gap", "props": {"b": [[1, 8], [3, 8], [4, 8], [5, 8], [1, 5], [2, 5], [4, 5], [5, 5]]}, "hit": [[3, 5]], "smoke": true}
+  - {"text": "Step into the gap", "props": {"b": [[1, 6], [2, 6], [4, 6], [5, 6]]}, "player": [3, 8]}
+  - {"text": "Step into the gap", "props": {"b": [[1, 7], [2, 7], [4, 7], [5, 7]]}}
+  - {"text": "Through the gap", "props": {"b": [[1, 8], [2, 8], [4, 8], [5, 8]]}}
+  - {"text": "All clear", "props": {"b": []}}
 ```
 
 ### The Helpful Spirit
 
-He turns up after two bosses, and again after four. You pick one bundle. Go for **Life**, which has the healing and prayer you need and an ambrosia:
+He turns up after two bosses, and again after four. You pick one of three bundles. For your first kill, staying alive beats damage, so **take Life unless Chaos looks really good**. Power is all damage.
 
 | Supply | What it does |
 |---|---|
 | {icon:nectar4} Nectar | Works like a Saradomin brew |
 | {icon:tearsOfElidinis4} Tears of Elidinis | Works like a super restore |
 | {icon:ambrosia2} Ambrosia | Full health and prayer. Your panic button |
+| {icon:silkDressing2} Silk dressing (bandages) | Heals 100 health over a minute |
+| {icon:blessedCrystalScarab2} Blessed crystal scarab | Restores 72 prayer over 24 seconds |
+| {icon:smellingSalts2} Smelling salts | Boosts Attack, Strength, Defence, Ranged and Magic for 8 minutes |
+| {icon:liquidAdrenaline2} Liquid adrenaline | Halves special attack costs for 2 and a half minutes |
 
-Got plenty of brews and restores? **Power** has smelling salts, which boost all your combat stats, and liquid adrenaline, which halves special attack costs.
+The bandages and scarabs work slowly, so use them before you're in trouble.
 
 ## The Wardens
 
@@ -325,7 +364,11 @@ Getting the kill doesn't matter this time. Learning the fight does.
 
 ### Phase 1: the obelisk
 
-Stand on the **left side** of the obelisk as you come in, and hit it until it's down. In a group, all block the same side. Get out from under the **UFOs**, and save your special attack.
+The obelisk sends orbs down both sides to charge the two Wardens. When one is charged, it attacks. If both charge together, their **UFOs** cover most of the room at once.
+
+So stand on the **left side** as you come in and **tank 8 hits**. They're only 3 damage each. That slows one Warden down, so the UFOs come at different times and leave you free space to stand in.
+
+Then hit the obelisk until it's down, staying out from under the UFOs. In a group, only block the left. Save your special attack.
 
 ### Phase 2: the Warden
 
@@ -355,7 +398,7 @@ ticks:
   - {"text": "Lightning!", "gone": true, "hit": [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [1, 2], [2, 2], [3, 2], [5, 2], [6, 2], [7, 2], [1, 3], [2, 3], [3, 3], [5, 3], [6, 3], [7, 3], [1, 4], [4, 4], [7, 4], [1, 5], [2, 5], [3, 5], [5, 5], [6, 5], [7, 5], [1, 6], [2, 6], [3, 6], [5, 6], [6, 6], [7, 6], [1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [7, 7]]}
 ```
 
-When the **core** drops out, put your melee gear on and use every dragon dagger special you've got. Melee always hits your max on the core. Expect to repeat this two or three times.
+When the **core** drops out, put your melee gear on and use every dragon dagger special you've got. **Got liquid adrenaline? Drink it now**, and you'll get twice as many. Melee always hits your max on the core. Expect to repeat this two or three times.
 
 ### Phase 3: dodge the slams
 
@@ -381,8 +424,10 @@ ticks:
 Later on, more joins in:
 
 - **Energy siphons:** hit them all with melee. They die in one hit.
-- **Zebak** joins in. Same prayers as before.
-- **Ba-Ba** drops rocks on you. Keep dodging the slams and you'll dodge most of them.
+- **Zebak:** same prayers as before.
+- **Ba-Ba:** drops rocks on you. Keep dodging the slams and you'll dodge most of them.
+
+**Didn't tank the left side?** You'll get **Akkha and Kephri** instead, and the mechanics are different. Akkha swaps between Ranged and Magic every 3 attacks, starting with Ranged. Kephri fires her fireballs, so step off the shadows.
 
 ### The enrage: hit, move
 
@@ -422,7 +467,7 @@ I suspect your loot is trash, but check it out anyway. Big drops are very rare a
 
 ### Can I do entry mode solo?
 
-Yes. You even skip the detonate attack.
+Yes. You won't get the exploding attack at Akkha either.
 
 ### What next?
 

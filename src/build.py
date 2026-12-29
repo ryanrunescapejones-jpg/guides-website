@@ -31,7 +31,7 @@ CATEGORIES = {
     'gear': ('Gear', 'OSRS gear guides', 'What to upgrade next in Old School RuneScape, in an order that makes sense on a normal budget.', ['Common questions']),
     'basics': ('Basics', 'Learn OSRS PvM', 'The basics of Old School RuneScape PvM, explained simply: prayers, movement, switching and more.', ['Common questions']),
 }
-MAX_WORDS = 1500   # past this a guide is an information dump. Split it in two.
+MAX_WORDS, RAID_WORDS = 1500, 2000   # past this a guide is an information dump. Split it in two.
 SEARCH_FROM = 6    # the home page shows a search box once there are this many guides
 day = lambda d: f'{d.day} {d:%B %Y}'
 
@@ -68,8 +68,18 @@ def read(path):
         diagrams.append(d)
         return diagram.html(d, f"/diagrams/{slug}-{d['name']}")
     body = re.sub(r'^```mechanic\n(.*?)^```$', draw, body, flags=re.M | re.S)
+    def pack(m):
+        """An ```inventory block: 28 slots, one line per kind of item: [icon, name, how many]"""
+        items = yaml.safe_load(m[1])
+        if sum(n for _, _, n in items) != 28: bad.append(f'an inventory has {sum(n for _, _, n in items)} items, it needs 28')
+        gone = [i for i, _, _ in items if not os.path.exists(f'icons/{i}.png')]
+        if gone: bad.append('no icon called ' + ', '.join(gone)); return ''
+        slots = ''.join(f'<span title="{h(name)}">{png(i, 1)}</span>' * n for i, name, n in items)
+        return f'<figure class="inv"><div role="img" aria-label="Example inventory">{slots}</div><figcaption>' + ', '.join(f'{n} {h(name)}' if n > 1 else h(name) for _, name, n in items) + '</figcaption></figure>'
+    body = re.sub(r'^```inventory\n(.*?)^```$', pack, body, flags=re.M | re.S)
+    limit = RAID_WORDS if g['category'] == 'raids' else MAX_WORDS
     words = len(re.sub(r'<figure.*?</figure>|[|#*\-]+|\{icon:\w+\}', ' ', body).split())
-    if words > MAX_WORDS: bad.append(f'{words} words, the limit is {MAX_WORDS}. Cut it down or split it')
+    if words > limit: bad.append(f'{words} words, the limit is {limit}. Cut it down or split it')
     for i in set(re.findall(r'\{icon:(\w+)\}', body) + [g['icon']]):
         if not os.path.exists(f'icons/{i}.png'): bad.append(f'no icon called {i}. Run: python3 src/add_icon.py {i}')
     if re.search(r'up to \d', str(g['glance'].get('Max hit', '')) + ''.join(re.findall(r'^\|.*\| *(up to \d+) *\|', body, re.M | re.I)), re.I): bad.append('a max hit is just the number, without "up to"')

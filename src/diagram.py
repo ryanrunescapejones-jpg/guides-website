@@ -10,7 +10,7 @@ TICK_MS = 600                           # a real game tick
 MOVE_STEPS, MOVE_MS = 5, 30             # frames of movement at the start of a tick
 SIDE = 112                              # width of the prayer sidebar
 PRAYERS = {'magic': ('protectFromMagic', 'Magic'), 'ranged': ('protectFromMissiles', 'Ranged'), 'melee': ('protectFromMelee', 'Melee')}
-SHOTS = {'lightning': 'magic', 'cheese': 'ranged', 'redorb': 'magic', 'rock': 'ranged'}      # projectile, prayer that blocks it
+SHOTS = {'lightning': 'magic', 'cheese': 'ranged', 'redjug': 'magic', 'rock': 'ranged'}      # projectile, prayer that blocks it
 FLIGHT_STEPS = 6                        # frames per tick while a projectile is in the air
 SPEEDS = [('Full', '-full', 1), ('Half', '', 2), ('1/4', '-quarter', 4)]   # button, end of the file name, times slower
 DEFAULT = 'Half'
@@ -77,6 +77,7 @@ def parse(text):
         adds = [None if i in kill else a for i, a in enumerate(adds)]
     for s in shots:
         if s['end'] >= len(steps): bad.append(f"the {s['what']} from tick {s['start']} lands after the last tick")
+        elif s.get('to'): pass              # thrown at a tile instead of the player, so there is nothing to pray against
         elif steps[s['end']]['pray'] != SHOTS[s['what']]: bad.append(f"tick {s['end']}: the {s['what']} lands without Protect from {SHOTS[s['what']].title()}")
     return dict(d, steps=steps, size=size, shots=shots), [f"mechanic {d['name']}: {b}" for b in bad]
 
@@ -88,8 +89,8 @@ def projectile(draw, what, x, y, flip):
     """Chunky pixels, 4 to a game pixel, centred on x, y."""
     if what == 'lightning':
         rows, colours = ['..ab.', '.ab..', 'ab...', 'abbba', '..aba', '..ba.', '.ba..', 'ba...'], {'a': (74, 160, 255), 'b': (222, 244, 255)}
-    elif what == 'redorb':
-        rows, colours = ['.aaa.', 'abbaa', 'abaaa', 'aaaaa', '.aaa.'], {'a': (206, 26, 20), 'b': (255, 176, 150)}
+    elif what == 'redjug':
+        rows, colours = ['.ccc.', '..a..', '.aaa.', 'abaaa', 'abaaa', '.aaa.'], {'a': (206, 26, 20), 'b': (255, 150, 126), 'c': (150, 14, 12)}
     elif what == 'rock':
         rows, colours = ['.abb.', 'abbba', 'bbbac', 'abacc', '.acc.'], {'a': (140, 134, 126), 'b': (186, 180, 170), 'c': (92, 87, 80)}
     else:
@@ -178,9 +179,9 @@ def frame(d, n, boss, player, adds, landed, part=0):
     for s in d['shots']:
         if s['start'] <= n < s['end']:
             k = (n + part - s['start']) / (s['end'] - s['start'])
-            a, b = ((boss[0] + size / 2) * TILE, y0 + (boss[1] + size / 2) * TILE), ((player[0] + .5) * TILE, y0 + (player[1] + .5) * TILE)
+            a, b = ((boss[0] + size / 2) * TILE, y0 + (boss[1] + size / 2) * TILE), ((s.get('to', player)[0] + .5) * TILE, y0 + (s.get('to', player)[1] + .5) * TILE)
             projectile(draw, s['what'], a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, int(part * FLIGHT_STEPS) % 2)
-        elif n == s['end']:             # the game's own 0 hitsplat, for a blocked hit
+        elif n == s['end'] and not s.get('to'):             # the game's own 0 hitsplat, for a blocked hit
             hitsplat(im, 0, (player[0] + .5) * TILE, y0 + (player[1] + .5) * TILE)
     for i in step['kill'] if landed else []:
         s = d['adds']['size'] / 2; hitsplat(im, d['adds']['hp'], (adds[i][0] + s) * TILE, y0 + (adds[i][1] + s) * TILE)
