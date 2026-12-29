@@ -44,7 +44,8 @@ sources:
   Mixed hide armour: https://oldschool.runescape.wiki/w/Mixed_hide_armour
   Bloodbark armour: https://oldschool.runescape.wiki/w/Bloodbark_armour
   Trident of the seas: https://oldschool.runescape.wiki/w/Trident_of_the_seas
-  Dragon crossbow: https://oldschool.runescape.wiki/w/Dragon_crossbow
+  Adamant crossbow: https://oldschool.runescape.wiki/w/Adamant_crossbow
+  Ruby bolts (e): https://oldschool.runescape.wiki/w/Ruby_bolts_(e)
 ---
 
 ## Before you go
@@ -63,54 +64,39 @@ You're better off with fewer switches and more supplies. A good starting point i
 
 | Slot | Melee | Ranged | Magic |
 |---|---|---|---|
-| Weapon | {icon:arkanBlade} Arkan blade | {icon:dragonCrossbow} Dragon crossbow, diamond bolts (e) | {icon:tridentOfTheSeas} Trident of the seas |
+| Weapon | {icon:arkanBlade} Arkan blade | {icon:adamantCrossbow} Adamant crossbow, ruby bolts (e) | {icon:tridentOfTheSeas} Trident of the seas |
 | Off-hand | {icon:dragonDefender} Dragon defender | {icon:bookOfLaw} Book of law | {icon:bookOfDarkness} Book of darkness |
 | Top | {icon:mixedHideTop} Mixed hide top | {icon:mixedHideTop} Mixed hide top | {icon:bloodbarkBody} Bloodbark body |
 | Legs | {icon:mixedHideLegs} Mixed hide legs | {icon:mixedHideLegs} Mixed hide legs | {icon:bloodbarkLegs} Bloodbark legs |
 | Cape | {icon:fireCape} Fire cape | {icon:avasAccumulator} Ava's accumulator | {icon:zamorakCape} God cape |
 
-**Never take these off:** helm of Neitiznot, amulet of glory, Barrows gloves, mixed hide boots and any ring. A lightbearer goes absolutely crazy here if you can afford one.
+**Never take these off:** helm of Neitiznot, amulet of glory, Barrows gloves and mixed hide boots. You can leave the ring slot empty. A lightbearer goes absolutely crazy here if you can afford one.
 
 **What levels do I need?** Realistically you want 75+ in all combat stats.
 
 The Arkan blade comes from The Final Dawn quest, and the special attack is absolutely cracked.
 
-### Example inventory
+### Example setup
 
-This is the bare minimum I would advise. Walk in wearing your Ranged gear:
+This is the bare minimum I would advise. Walk in wearing your Ranged gear.
 
-```worn
-head: [helmOfNeitiznot, Helm of Neitiznot]
-cape: [avasAccumulator, Ava's accumulator]
-neck: [amuletOfGlory4, amulet of glory]
-ammo: [diamondBoltsE5, diamond bolts (e)]
-weapon: [dragonCrossbow, dragon crossbow]
-body: [mixedHideTop, mixed hide top]
-shield: [bookOfLaw, book of law]
-legs: [mixedHideLegs, mixed hide legs]
-hands: [barrowsGloves, Barrows gloves]
-feet: [mixedHideBoots, mixed hide boots]
-ring: [ringOfWealth, any ring]
-```
-
-And this in your bag:
-
-```inventory
-- [arkanBlade, Arkan blade, 1]
-- [dragonDefender, dragon defender, 1]
-- [fireCape, fire cape, 1]
-- [dragonDagger, dragon dagger, 1]
-- [tridentOfTheSeas, trident of the seas, 1]
-- [bookOfDarkness, book of darkness, 1]
-- [zamorakCape, god cape, 1]
-- [kerisPartisan, Keris partisan, 1]
-- [bloodbarkBody, bloodbark body, 1]
-- [bloodbarkLegs, bloodbark legs, 1]
-- [rangingPotion4, ranging potion, 1]
-- [superCombatPotion4, super combat potion, 1]
-- [sanfewSerum4, Sanfew serum, 1]
-- [superRestore4, super restores, 5]
-- [saradominBrew4, Saradomin brews, 10]
+```loadout
+wearing:
+  head: [helmOfNeitiznot, helm of Neitiznot]
+  cape: [avasAccumulator, Ava's accumulator]
+  neck: [amuletOfGlory4, amulet of glory]
+  ammo: [rubyBoltsE5, ruby bolts (e)]
+  weapon: [adamantCrossbow, adamant crossbow]
+  body: [mixedHideTop, mixed hide top]
+  shield: [bookOfLaw, book of law]
+  legs: [mixedHideLegs, mixed hide legs]
+  hands: [barrowsGloves, Barrows gloves]
+  feet: [mixedHideBoots, mixed hide boots]
+inventory:
+  Melee switch: [[arkanBlade, Arkan blade], [dragonDefender, dragon defender], [fireCape, fire cape]]
+  Magic switch: [[tridentOfTheSeas, trident of the seas], [bookOfDarkness, book of darkness], [zamorakCape, god cape], [bloodbarkBody, bloodbark body], [bloodbarkLegs, bloodbark legs]]
+  Special weapons: [[dragonDagger, dragon dagger], [kerisPartisan, Keris partisan]]
+  Potions: [[rangingPotion4, ranging potion], [superCombatPotion4, super combat potion], [sanfewSerum4, Sanfew serum], [superRestore4, super restores, 5], [saradominBrew4, Saradomin brews, 10]]
 ```
 
 - The **dragon dagger** is non-negotiable. You'll see why at the Wardens.
@@ -133,30 +119,31 @@ Do the four paths in any order. Beating a boss restores your health and prayer. 
 
 **The boss.** Akkha protects against the style he's attacking with. **Pray the same as him, and attack with something else.**
 
-- **Memory blast:** Simon says. The corners have a red, a black, a yellow and a white square, and they light up in an order. Remember it, then stand in each corner as it comes round.
+- **Memory blast:** Simon says. The room is split into four, and each quarter has its own colour in the centre: red, black, yellow or white. They light up in an order. Remember it, then stand in each quarter as it comes round.
 - **You change colour:** just **stand completely still**. Black means orbs spawn behind you when you move. White means you're about to explode. Same answer for both.
 - **In a group?** Stay stacked together on the same tile at all times. That way the explosion does nothing.
 - **Clones:** when he's invulnerable, kill **one solid blue clone**, then fight him in that corner. You can't hurt the faded green and white ones. This happens four times.
 
 ```mechanic
 name: memory
-alt: Akkha disappears. A red, a black, a yellow and a white square mark the four corners of the room. Red, black and yellow light up in that order. The player then stands in each of those corners in the same order while the other three are hit.
+alt: Akkha disappears. The room is split into four, with a red, a black, a yellow and a white square in the centre. Red, black and yellow light up in that order. The player then stands in each of those quarters in the same order while the other three are hit.
 floor: stone
 count: false
 grid: [8, 8]
-marks: {"red": [1, 1], "black": [6, 1], "yellow": [6, 6], "white": [1, 6]}
+marks: {"red": [3, 3], "black": [4, 3], "yellow": [4, 4], "white": [3, 4]}
+cross: [4, 4]
 boss: {"icon": "akkhito", "size": 3, "at": [2, 2]}
-player: [3, 3]
+player: [3, 2]
 ticks:
   - {"text": "Akkha vanishes", "gone": true}
   - {"text": "1st: red", "gone": true, "lit": "red"}
   - {"text": "2nd: black", "gone": true, "lit": "black"}
   - {"text": "3rd: yellow", "gone": true, "lit": "yellow"}
-  - {"text": "Stand by red", "gone": true}
+  - {"text": "Stand in red", "gone": true}
   - {"text": "Safe! Now black", "gone": true, "hit": [[4, 0], [5, 0], [6, 0], [7, 0], [4, 1], [5, 1], [6, 1], [7, 1], [4, 2], [5, 2], [6, 2], [7, 2], [4, 3], [5, 3], [6, 3], [7, 3], [4, 4], [5, 4], [6, 4], [7, 4], [4, 5], [5, 5], [6, 5], [7, 5], [4, 6], [5, 6], [6, 6], [7, 6], [4, 7], [5, 7], [6, 7], [7, 7], [0, 4], [1, 4], [2, 4], [3, 4], [0, 5], [1, 5], [2, 5], [3, 5], [0, 6], [1, 6], [2, 6], [3, 6], [0, 7], [1, 7], [2, 7], [3, 7]]}
-  - {"text": "Stand by black", "gone": true, "player": [4, 3]}
+  - {"text": "Stand in black", "gone": true, "player": [4, 2]}
   - {"text": "Safe! Now yellow", "gone": true, "hit": [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [3, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 4], [5, 4], [6, 4], [7, 4], [4, 5], [5, 5], [6, 5], [7, 5], [4, 6], [5, 6], [6, 6], [7, 6], [4, 7], [5, 7], [6, 7], [7, 7], [0, 4], [1, 4], [2, 4], [3, 4], [0, 5], [1, 5], [2, 5], [3, 5], [0, 6], [1, 6], [2, 6], [3, 6], [0, 7], [1, 7], [2, 7], [3, 7]]}
-  - {"text": "Stand by yellow", "gone": true, "player": [4, 4]}
+  - {"text": "Stand in yellow", "gone": true, "player": [5, 4]}
   - {"text": "Safe!", "gone": true, "hit": [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [3, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 0], [5, 0], [6, 0], [7, 0], [4, 1], [5, 1], [6, 1], [7, 1], [4, 2], [5, 2], [6, 2], [7, 2], [4, 3], [5, 3], [6, 3], [7, 3], [0, 4], [1, 4], [2, 4], [3, 4], [0, 5], [1, 5], [2, 5], [3, 5], [0, 6], [1, 6], [2, 6], [3, 6], [0, 7], [1, 7], [2, 7], [3, 7]]}
 ```
 

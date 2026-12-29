@@ -75,11 +75,13 @@ footer{margin-top:52px;background:#0c0b09;padding:26px 0 40px;font-size:15px;col
 @media(max-width:359px){.bar .in>a img{display:none}}
 .group{margin-top:16px}
 
-.inv{margin:16px 0;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-.inv>div{display:grid;grid-template-columns:repeat(4,46px);grid-auto-rows:42px;padding:10px;background:#3e3529;border:2px solid #000;box-shadow:inset 0 0 0 2px #5d5243}
-.inv span{display:flex;align-items:center;justify-content:center}
-.inv figcaption{flex:1 1 220px;font-size:.9em}
-@media(max-width:700px){table:has(td:nth-child(4)){font-size:14px}table:has(td:nth-child(4)) :is(th,td){padding:7px 5px}table:has(td:nth-child(4)) .ic{display:block;margin-bottom:4px}}
-.worn>div{grid-template-columns:repeat(3,46px);grid-auto-rows:42px;gap:6px;grid-template-areas:". head ." "cape neck ammo" "weapon body shield" ". legs ." "hands feet ring"}
-.worn span{background:#4b4134;box-shadow:inset 0 0 0 1px #000,inset 0 0 0 2px #6b5f4d}
+/* loadout: equipment and inventory, with a table under each */
+.loadout{margin:20px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px;color:#e8e2d0}.loadout :is(tr,tr:nth-child(n),td,th){background:none}.loadout .title{color:var(--orange)}
+.loadout .panel{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.loadout .panel>div{display:grid;justify-content:center;align-content:center}.loadout span{position:relative;display:flex;align-items:center;justify-content:center}
+.worn{grid-template-columns:repeat(3,72px);gap:8px 14px;grid-template-areas:". head ." "cape neck ammo" "weapon body shield" ". legs ." "hands feet ring"}.worn .ic+.ic{position:absolute}
 .worn .head{grid-area:head}.worn .cape{grid-area:cape}.worn .neck{grid-area:neck}.worn .ammo{grid-area:ammo}.worn .weapon{grid-area:weapon}.worn .body{grid-area:body}.worn .shield{grid-area:shield}.worn .legs{grid-area:legs}.worn .hands{grid-area:hands}.worn .feet{grid-area:feet}.worn .ring{grid-area:ring}
+.bag{grid-template-columns:repeat(4,72px);grid-auto-rows:66px}
+.loadout table{align-self:start;width:100%;margin-top:16px;border-collapse:collapse;font-size:16px;background:rgba(0,0,0,.28);color:inherit}.loadout :is(th,td){padding:8px 10px;border:1px solid #2b251c;text-align:left;vertical-align:top;background:none}.loadout th{width:8.5em;color:var(--yellow);font-weight:600}
+.loadout .panel>.tbl{align-content:start;justify-content:stretch}
+@media(max-width:400px){.loadout .bag{grid-template-columns:repeat(4,1fr);justify-content:stretch}.loadout th{width:7em}}
+@media(max-width:700px){table:has(td:nth-child(4)){font-size:14px}table:has(td:nth-child(4)) :is(th,td){padding:7px 5px}table:has(td:nth-child(4)) .ic{display:block;margin-bottom:4px}}

@@ -157,10 +157,6 @@ def frame(d, n, boss, player, adds, landed, part=0):
         for y in range(h): draw.rectangle(box(x, y), tiles[(x + y) % 2], line)
     for key, colour in (('gaps', GONE), ('poison', POISON), ('wave', WAVE)):
         for c in step[key]: draw.rectangle(box(*c), colour)
-    for name, c in d.get('marks', {}).items():
-        a, b, e, g = box(*c); lit = step.get('lit') == name
-        draw.rectangle((a + 5, b + 5, e - 5, g - 5), SQUARES[name] if lit else SQUARES[name] + (70,), SQUARES[name], 2)
-        if lit: draw.rectangle((a - 3, b - 3, e + 3, g + 3), SQUARES[name], SQUARES['yellow' if name != 'yellow' else 'white'], 4)
     for c in step['glow']: draw.rectangle(box(*c), GLOW)
     for c in step['warn']: draw.rectangle(box(*c), WARN)
     if landed:
@@ -171,6 +167,13 @@ def frame(d, n, boss, player, adds, landed, part=0):
                 draw.rectangle((a, b, e, g), GONE); jump = round(4 * math.sin(part * 25 + c[0] * 2.1 + c[1] * 1.3)); lean = round(3 * math.cos(part * 31 + c[0] + c[1] * 2))
                 a, b, e, g = a + lean + 2, b + jump + 2, e + lean - 2, g + jump - 2; draw.rectangle((a, b, e, g), tiles[(c[0] + c[1]) % 2], INK, 1)
             draw.rectangle((a, b, e, g), colour)
+    if d.get('cross'):                  # a line across and a line down, where the room is divided
+        x, y = d['cross'][0] * TILE, y0 + d['cross'][1] * TILE
+        for grow, colour in ((4, INK), (2, (196, 184, 156))): draw.rectangle((x - grow, y0, x + grow - 1, y0 + h * TILE), colour); draw.rectangle((0, y - grow, w * TILE, y + grow - 1), colour)
+    for name, c in sorted(d.get('marks', {}).items(), key=lambda m: m[0] == step.get('lit')):       # the lit one last, so its edge is on top
+        a, b, e, g = box(*c); lit = step.get('lit') == name
+        draw.rectangle((a + 4, b + 4, e - 4, g - 4), STONE); draw.rectangle((a + 4, b + 4, e - 4, g - 4), SQUARES[name] if lit else SQUARES[name] + (90,), SQUARES[name], 3)
+        if lit: draw.rectangle((a - 3, b - 3, e + 3, g + 3), SQUARES[name], SQUARES['yellow' if name != 'yellow' else 'white'], 4)
     if not step.get('gone'):             # gone: true takes the boss away for a tick
         draw.rectangle(box(*boss, size), (0, 0, 0, 70), ORANGE, 3)
         icon = Image.open(os.path.join(here, f"icons/{d['boss']['icon']}.png")).convert('RGBA')

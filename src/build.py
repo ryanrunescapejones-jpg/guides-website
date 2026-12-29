@@ -32,6 +32,8 @@ CATEGORIES = {
     'basics': ('Basics', 'Learn OSRS PvM', 'The basics of Old School RuneScape PvM, explained simply: prayers, movement, switching and more.', ['Common questions']),
 }
 SLOTS = ['head', 'cape', 'neck', 'ammo', 'weapon', 'body', 'shield', 'legs', 'hands', 'feet', 'ring']
+WORN = {'Weapon': ['weapon', 'ammo', 'shield'], 'Armour': ['head', 'body', 'legs', 'hands', 'feet'], 'Extras': ['cape', 'neck', 'ring']}    # rows under the equipment
+BAG = ['Melee switch', 'Ranged switch', 'Magic switch', 'Special weapons', 'Tools', 'Potions', 'Food', 'Runes and teleports']        # rows under the inventory, and the order of the slots
 MAX_WORDS, RAID_WORDS = 1500, 2000   # past this a guide is an information dump. Split it in two.
 SEARCH_FROM = 6    # the home page shows a search box once there are this many guides
 day = lambda d: f'{d.day} {d:%B %Y}'
@@ -77,16 +79,25 @@ def read(path):
         if gone: bad.append('no icon called ' + ', '.join(gone)); return ''
         slots = ''.join(f'<span title="{h(name)}">{png(i, 1)}</span>' * n for i, name, n in items)
         return f'<figure class="inv"><div role="img" aria-label="Example inventory">{slots}</div><figcaption>' + ', '.join(f'{n} {h(name)}' if n > 1 else h(name) for _, name, n in items) + '</figcaption></figure>'
-    def worn(m):
-        """A ```worn block: what you have on, laid out like the game's equipment tab. One line per slot: slot: [icon, name]"""
-        items = yaml.safe_load(m[1]); gone = [i for i, _ in items.values() if not os.path.exists(f'icons/{i}.png')]
-        if set(items) - set(SLOTS): bad.append('worn slots must be: ' + ', '.join(SLOTS))
-        if gone: bad.append('no icon called ' + ', '.join(gone))
-        if gone or set(items) - set(SLOTS): return ''
-        slots = ''.join(f'<span class="{s}" title="{h(items[s][1])}">{png(items[s][0], 1)}</span>' if s in items else f'<span class="{s}"></span>' for s in SLOTS)
-        return f'<figure class="inv worn"><div role="img" aria-label="Worn equipment">{slots}</div><figcaption>' + ', '.join(h(name) for _, name in items.values()) + '</figcaption></figure>'
-    body = re.sub(r'^```worn\n(.*?)^```$', worn, body, flags=re.M | re.S)
-    body = re.sub(r'^```inventory\n(.*?)^```$', pack, body, flags=re.M | re.S)
+    def loadout(m):
+        """A ```loadout block: what you wear and what's in your bag, in the same format in every guide. See CLAUDE.md."""
+        d = yaml.safe_load(m[1]); on, bag = d.get('wearing', {}), {k: [(i[0], i[1], i[2] if len(i) > 2 else 1) for i in v] for k, v in d.get('inventory', {}).items()}
+        wrong = [f'a loadout slot must be one of: {", ".join(SLOTS)}'] if set(on) - set(SLOTS) else []
+        if set(bag) - set(BAG): wrong.append(f'a loadout inventory row must be one of: {", ".join(BAG)}')
+        items = [i for k in BAG for i in bag.get(k, [])]; total = sum(n for _, _, n in items)
+        if total > 28: wrong.append(f'a loadout has {total} items in the inventory, it holds 28')
+        gone = [i for i in [v[0] for v in on.values()] + [i[0] for i in items] if not os.path.exists(f'icons/{i}.png')]
+        if gone: wrong.append('no icon called ' + ', '.join(gone))
+        if wrong: bad.extend(wrong); return ''
+        slots = ''.join(f'<span class="{s}" title="{h(on[s][1])}">{png("emptySlot", 2)}{png(on[s][0], 2)}</span>' if s in on else f'<span class="{s}" title="Empty">{png(s + "Slot", 2)}</span>' for s in SLOTS)
+        cells = ''.join(f'<span title="{h(name)}">{png(i, 2)}</span>' * n for i, name, n in items) + '<span></span>' * (28 - total)
+        cap = lambda s: s[:1].upper() + s[1:]
+        key = lambda rows: '<table>' + ''.join(f'<tr><th scope="row">{k}</th><td>{h(cap(", ".join(v)))}</td></tr>' for k, v in rows if v) + '</table>'
+        wearing = [(k, [on[s][1] for s in ss if s in on]) for k, ss in WORN.items()]
+        carried = [(k, [f'{n} {name}' if n > 1 else name for _, name, n in bag.get(k, [])]) for k in BAG]
+        card = lambda name, cls, art, rows: f'<div class="panel"><p class="title rs">{name}</p><div class="{cls}" role="img" aria-label="{name}">{art}</div>{key(rows)}</div>'
+        return f'<figure class="loadout">{card("Equipment", "worn", slots, wearing)}{card("Inventory", "bag", cells, carried)}</figure>'
+    body = re.sub(r'^```loadout\n(.*?)^```$', loadout, body, flags=re.M | re.S)
     limit = RAID_WORDS if g['category'] == 'raids' else MAX_WORDS
     words = len(re.sub(r'<figure.*?</figure>|[|#*\-]+|\{icon:\w+\}', ' ', body).split())
     if words > limit: bad.append(f'{words} words, the limit is {limit}. Cut it down or split it')

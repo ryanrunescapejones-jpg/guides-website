@@ -51,11 +51,22 @@ The UNDER CONSTRUCTION tape above the header is `src/construction.py`, the same 
 - Own words. The OSRS Wiki's text is licensed, so use it for facts and link to it.
 - A max hit is just the number, never "up to". A guaranteed hit says "Always".
 
-## Example inventories
+## Example setups
 
-An `inventory` block draws the game's 28 slots, with a line per kind of item: `- [superRestore4, super restores, 5]` is the icon, the name and how many. It has to add up to 28.
+Gear is always shown with a `loadout` block, so every guide has the same two panels with the same rows of text under them. The build writes the text. Look in `guides/tombs-of-amascut.md` for a full one:
 
-A `worn` block draws the equipment tab, with a line per slot: `head: [helmOfNeitiznot, Helm of Neitiznot]`.
+    ```loadout
+    wearing:
+      weapon: [adamantCrossbow, adamant crossbow]
+      ammo: [rubyBoltsE5, ruby bolts (e)]
+    inventory:
+      Melee switch: [[arkanBlade, Arkan blade], [fireCape, fire cape]]
+      Potions: [[superRestore4, super restores, 5]]
+    ```
+
+- Each item is the icon, the name and, if there's more than one, how many. Names are lower case unless they're a proper name.
+- Slots left out of `wearing` show as empty: `head`, `cape`, `neck`, `ammo`, `weapon`, `body`, `shield`, `legs`, `hands`, `feet`, `ring`.
+- The inventory rows are fixed: Melee switch, Ranged switch, Magic switch, Special weapons, Tools, Potions, Food, Runes and teleports. Use the ones you need. It holds 28.
 
 Raid guides can be 2,000 words, the others 1,500.
 
@@ -89,7 +100,7 @@ Every attack that is dodged by moving gets a diagram, right under its heading. T
 - `glow` marks tiles in yellow for one tick, such as the safe ones. `wave` marks blue tiles that hit, for one tick.
 - `shake: true` makes the `hit` tiles jump, for slams. `hands: [left]`, `[right]` or both adds the Warden's hands, on the same side as the tiles they hit.
 - `fall: {icon: redSkull, at: [4, 4], from: 0, to: 0.5}` drops something onto a tile, from the top (0) to the floor (1).
-- `marks: {red: [1, 1]}` at the top puts coloured squares on the floor (red, black, yellow, white). `lit: red` on a tick lights one up, and `hit` tiles take the colour of the nearest one.
+- `marks: {red: [1, 1]}` at the top puts coloured squares on the floor (red, black, yellow, white). `lit: red` on a tick lights one up, and `hit` tiles take the colour of the nearest one. `cross: [4, 4]` draws a + where a room is divided, along the edges of that tile.
 - Bigger fights: `tile: 28` at the top makes the tiles smaller, so the grid can be up to 15 wide. `slide: [0, 2]` in a prop rolls it 2 tiles down every tick.
 - Look up the boss's size, the tiles hit and the number of ticks. Players move one tile a tick walking and two running.
 - Preview with `python3 src/build.py --drafts`. It stops if the player is standing on a tile that gets hit.
