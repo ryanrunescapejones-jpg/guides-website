@@ -31,6 +31,7 @@ CATEGORIES = {
     'gear': ('Gear', 'OSRS gear guides', 'What to upgrade next in Old School RuneScape, in an order that makes sense on a normal budget.', ['Common questions']),
     'basics': ('Basics', 'Learn OSRS PvM', 'The basics of Old School RuneScape PvM, explained simply: prayers, movement, switching and more.', ['Common questions']),
 }
+SLOTS = ['head', 'cape', 'neck', 'ammo', 'weapon', 'body', 'shield', 'legs', 'hands', 'feet', 'ring']
 MAX_WORDS, RAID_WORDS = 1500, 2000   # past this a guide is an information dump. Split it in two.
 SEARCH_FROM = 6    # the home page shows a search box once there are this many guides
 day = lambda d: f'{d.day} {d:%B %Y}'
@@ -76,6 +77,15 @@ def read(path):
         if gone: bad.append('no icon called ' + ', '.join(gone)); return ''
         slots = ''.join(f'<span title="{h(name)}">{png(i, 1)}</span>' * n for i, name, n in items)
         return f'<figure class="inv"><div role="img" aria-label="Example inventory">{slots}</div><figcaption>' + ', '.join(f'{n} {h(name)}' if n > 1 else h(name) for _, name, n in items) + '</figcaption></figure>'
+    def worn(m):
+        """A ```worn block: what you have on, laid out like the game's equipment tab. One line per slot: slot: [icon, name]"""
+        items = yaml.safe_load(m[1]); gone = [i for i, _ in items.values() if not os.path.exists(f'icons/{i}.png')]
+        if set(items) - set(SLOTS): bad.append('worn slots must be: ' + ', '.join(SLOTS))
+        if gone: bad.append('no icon called ' + ', '.join(gone))
+        if gone or set(items) - set(SLOTS): return ''
+        slots = ''.join(f'<span class="{s}" title="{h(items[s][1])}">{png(items[s][0], 1)}</span>' if s in items else f'<span class="{s}"></span>' for s in SLOTS)
+        return f'<figure class="inv worn"><div role="img" aria-label="Worn equipment">{slots}</div><figcaption>' + ', '.join(h(name) for _, name in items.values()) + '</figcaption></figure>'
+    body = re.sub(r'^```worn\n(.*?)^```$', worn, body, flags=re.M | re.S)
     body = re.sub(r'^```inventory\n(.*?)^```$', pack, body, flags=re.M | re.S)
     limit = RAID_WORDS if g['category'] == 'raids' else MAX_WORDS
     words = len(re.sub(r'<figure.*?</figure>|[|#*\-]+|\{icon:\w+\}', ' ', body).split())

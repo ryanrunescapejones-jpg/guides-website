@@ -12,7 +12,7 @@ glance:
   Quest needed: Beneath Cursed Sands
   Team size: 1 to 8
   Raid level: 0 (all invocations off)
-  Suggested stats: 70+ combat stats
+  Suggested stats: 75+ in all combat stats
   Deaths allowed: Unlimited
 short:
   - Bring **few switches and lots of supplies**. The one thing you can't skip is a **dragon dagger**.
@@ -71,13 +71,29 @@ You're better off with fewer switches and more supplies. A good starting point i
 
 **Never take these off:** helm of Neitiznot, amulet of glory, Barrows gloves, mixed hide boots and any ring. A lightbearer goes absolutely crazy here if you can afford one.
 
-**What levels is that?** 60 Attack, 64 Ranged, 75 Magic and 60 Defence. The Keris partisan below needs 65 Attack.
+**What levels do I need?** Realistically you want 75+ in all combat stats.
 
 The Arkan blade comes from The Final Dawn quest, and the special attack is absolutely cracked.
 
 ### Example inventory
 
-This is the bare minimum, if you walk in wearing your Ranged gear:
+This is the bare minimum I would advise. Walk in wearing your Ranged gear:
+
+```worn
+head: [helmOfNeitiznot, Helm of Neitiznot]
+cape: [avasAccumulator, Ava's accumulator]
+neck: [amuletOfGlory4, amulet of glory]
+ammo: [diamondBoltsE5, diamond bolts (e)]
+weapon: [dragonCrossbow, dragon crossbow]
+body: [mixedHideTop, mixed hide top]
+shield: [bookOfLaw, book of law]
+legs: [mixedHideLegs, mixed hide legs]
+hands: [barrowsGloves, Barrows gloves]
+feet: [mixedHideBoots, mixed hide boots]
+ring: [ringOfWealth, any ring]
+```
+
+And this in your bag:
 
 ```inventory
 - [arkanBlade, Arkan blade, 1]
@@ -117,29 +133,30 @@ Do the four paths in any order. Beating a boss restores your health and prayer. 
 
 **The boss.** Akkha protects against the style he's attacking with. **Pray the same as him, and attack with something else.**
 
-- **Memory blast:** Simon says. Four corners light up in an order. Remember it, then stand in each one as it comes round.
+- **Memory blast:** Simon says. The corners have a red, a black, a yellow and a white square, and they light up in an order. Remember it, then stand in each corner as it comes round.
 - **You change colour:** just **stand completely still**. Black means orbs spawn behind you when you move. White means you're about to explode. Same answer for both.
 - **In a group?** Stay stacked together on the same tile at all times. That way the explosion does nothing.
 - **Clones:** when he's invulnerable, kill **one solid blue clone**, then fight him in that corner. You can't hurt the faded green and white ones. This happens four times.
 
 ```mechanic
 name: memory
-alt: Akkha disappears. The top left, top right and bottom right corners light up in that order. The player then stands in each of those corners in the same order while the other three corners are hit.
+alt: Akkha disappears. A red, a black, a yellow and a white square mark the four corners of the room. Red, black and yellow light up in that order. The player then stands in each of those corners in the same order while the other three are hit.
 floor: stone
 count: false
 grid: [8, 8]
+marks: {"red": [1, 1], "black": [6, 1], "yellow": [6, 6], "white": [1, 6]}
 boss: {"icon": "akkhito", "size": 3, "at": [2, 2]}
 player: [3, 3]
 ticks:
   - {"text": "Akkha vanishes", "gone": true}
-  - {"text": "1st: top left", "gone": true, "glow": [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [3, 2], [0, 3], [1, 3], [2, 3], [3, 3]]}
-  - {"text": "2nd: top right", "gone": true, "glow": [[4, 0], [5, 0], [6, 0], [7, 0], [4, 1], [5, 1], [6, 1], [7, 1], [4, 2], [5, 2], [6, 2], [7, 2], [4, 3], [5, 3], [6, 3], [7, 3]]}
-  - {"text": "3rd: bottom right", "gone": true, "glow": [[4, 4], [5, 4], [6, 4], [7, 4], [4, 5], [5, 5], [6, 5], [7, 5], [4, 6], [5, 6], [6, 6], [7, 6], [4, 7], [5, 7], [6, 7], [7, 7]]}
-  - {"text": "Stand top left", "gone": true}
-  - {"text": "Safe! Now top right", "gone": true, "hit": [[4, 0], [5, 0], [6, 0], [7, 0], [4, 1], [5, 1], [6, 1], [7, 1], [4, 2], [5, 2], [6, 2], [7, 2], [4, 3], [5, 3], [6, 3], [7, 3], [4, 4], [5, 4], [6, 4], [7, 4], [4, 5], [5, 5], [6, 5], [7, 5], [4, 6], [5, 6], [6, 6], [7, 6], [4, 7], [5, 7], [6, 7], [7, 7], [0, 4], [1, 4], [2, 4], [3, 4], [0, 5], [1, 5], [2, 5], [3, 5], [0, 6], [1, 6], [2, 6], [3, 6], [0, 7], [1, 7], [2, 7], [3, 7]]}
-  - {"text": "Stand top right", "gone": true, "player": [4, 3]}
-  - {"text": "Safe! Now bottom right", "gone": true, "hit": [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [3, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 4], [5, 4], [6, 4], [7, 4], [4, 5], [5, 5], [6, 5], [7, 5], [4, 6], [5, 6], [6, 6], [7, 6], [4, 7], [5, 7], [6, 7], [7, 7], [0, 4], [1, 4], [2, 4], [3, 4], [0, 5], [1, 5], [2, 5], [3, 5], [0, 6], [1, 6], [2, 6], [3, 6], [0, 7], [1, 7], [2, 7], [3, 7]]}
-  - {"text": "Stand bottom right", "gone": true, "player": [4, 4]}
+  - {"text": "1st: red", "gone": true, "lit": "red"}
+  - {"text": "2nd: black", "gone": true, "lit": "black"}
+  - {"text": "3rd: yellow", "gone": true, "lit": "yellow"}
+  - {"text": "Stand by red", "gone": true}
+  - {"text": "Safe! Now black", "gone": true, "hit": [[4, 0], [5, 0], [6, 0], [7, 0], [4, 1], [5, 1], [6, 1], [7, 1], [4, 2], [5, 2], [6, 2], [7, 2], [4, 3], [5, 3], [6, 3], [7, 3], [4, 4], [5, 4], [6, 4], [7, 4], [4, 5], [5, 5], [6, 5], [7, 5], [4, 6], [5, 6], [6, 6], [7, 6], [4, 7], [5, 7], [6, 7], [7, 7], [0, 4], [1, 4], [2, 4], [3, 4], [0, 5], [1, 5], [2, 5], [3, 5], [0, 6], [1, 6], [2, 6], [3, 6], [0, 7], [1, 7], [2, 7], [3, 7]]}
+  - {"text": "Stand by black", "gone": true, "player": [4, 3]}
+  - {"text": "Safe! Now yellow", "gone": true, "hit": [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [3, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 4], [5, 4], [6, 4], [7, 4], [4, 5], [5, 5], [6, 5], [7, 5], [4, 6], [5, 6], [6, 6], [7, 6], [4, 7], [5, 7], [6, 7], [7, 7], [0, 4], [1, 4], [2, 4], [3, 4], [0, 5], [1, 5], [2, 5], [3, 5], [0, 6], [1, 6], [2, 6], [3, 6], [0, 7], [1, 7], [2, 7], [3, 7]]}
+  - {"text": "Stand by yellow", "gone": true, "player": [4, 4]}
   - {"text": "Safe!", "gone": true, "hit": [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [3, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 0], [5, 0], [6, 0], [7, 0], [4, 1], [5, 1], [6, 1], [7, 1], [4, 2], [5, 2], [6, 2], [7, 2], [4, 3], [5, 3], [6, 3], [7, 3], [0, 4], [1, 4], [2, 4], [3, 4], [0, 5], [1, 5], [2, 5], [3, 5], [0, 6], [1, 6], [2, 6], [3, 6], [0, 7], [1, 7], [2, 7], [3, 7]]}
 ```
 
@@ -229,7 +246,7 @@ ticks:
   - {"text": "Get behind the jug", "player": [4, 0]}
   - {"text": "Push it at the rock", "props": {"rock": [[4, 4]], "jug": [[4, 2]]}}
   - {"text": "Push it at the rock", "props": {"rock": [[4, 4]], "jug": [[4, 3]]}}
-  - {"text": "It bursts and clears venom", "props": {"rock": [[4, 4]]}, "poison": [[7, 3], [7, 4], [7, 5]], "glow": [[3, 1], [4, 1], [5, 1], [6, 1], [3, 2], [4, 2], [5, 2], [6, 2], [3, 3], [4, 3], [5, 3], [6, 3], [3, 4], [5, 4], [6, 4], [3, 5], [4, 5], [5, 5], [6, 5]]}
+  - {"text": "It bursts and clears venom", "props": {"rock": [[4, 4]]}, "poison": [[6, 3], [7, 3], [6, 4], [7, 4], [5, 5], [6, 5], [7, 5]], "glow": [[3, 2], [4, 2], [5, 2], [3, 3], [4, 3], [5, 3], [3, 4], [5, 4]]}
   - {"text": "Run behind the rock", "player": [5, 2]}
   - {"text": "Run behind the rock", "player": [5, 4]}
   - {"text": "Roar! The rock saves you", "say": "*ROAR*", "hit": [[3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [8, 1], [3, 2], [4, 2], [5, 2], [6, 2], [7, 2], [8, 2], [3, 3], [4, 3], [5, 3], [6, 3], [7, 3], [8, 3], [3, 4], [8, 4], [3, 5], [4, 5], [5, 5], [6, 5], [7, 5], [8, 5], [3, 6], [4, 6], [5, 6], [6, 6], [7, 6], [8, 6], [3, 7], [4, 7], [5, 7], [6, 7], [7, 7], [8, 7]]}
@@ -274,24 +291,25 @@ Kill the baboons as you go:
 
 **The boss.** Keep **Protect from Melee** on for the whole fight.
 
-- **Slam:** a shadow spreads out under you. Run out of it.
+- **Slam:** a shadow spreads out in a diamond, two tiles each way from the middle. Step out of it.
 - **Falling rock, then thrown rock:** this is one attack in two parts. First, move off the shadow. Then **stand next to the rock that landed**, because she throws one straight at you and yours takes the hit.
 - **Baboons:** whack them before they open the sarcophagi.
 
 ```mechanic
 name: slam
-alt: A big shadow spreads out in front of Ba-Ba, under the player. The player runs out of it to the side before she slams the ground, then goes back to attacking.
+alt: A shadow spreads out in front of Ba-Ba in a diamond shape, two tiles each way from the middle. The player steps out to the side before the tiles in the diamond shake, then goes back to attacking.
 floor: stone
 count: false
 grid: [9, 9]
 boss: {"icon": "babi", "size": 5, "at": [2, 0]}
-player: [5, 5]
+player: [4, 5]
 ticks:
   - {"text": "Keep attacking"}
-  - {"text": "Big shadow!", "warn": [[2, 5], [3, 5], [4, 5], [5, 5], [6, 5], [2, 6], [3, 6], [4, 6], [5, 6], [6, 6], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [2, 8], [3, 8], [4, 8], [5, 8], [6, 8]]}
-  - {"text": "Run out of it", "player": [7, 5], "warn": [[2, 5], [3, 5], [4, 5], [5, 5], [6, 5], [2, 6], [3, 6], [4, 6], [5, 6], [6, 6], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [2, 8], [3, 8], [4, 8], [5, 8], [6, 8]]}
-  - {"text": "Slam!", "hit": [[2, 5], [3, 5], [4, 5], [5, 5], [6, 5], [2, 6], [3, 6], [4, 6], [5, 6], [6, 6], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [2, 8], [3, 8], [4, 8], [5, 8], [6, 8]], "smoke": true}
-  - {"text": "Back on her", "player": [6, 5]}
+  - {"text": "A shadow starts", "warn": [[4, 6]]}
+  - {"text": "It spreads: get out", "warn": [[4, 5], [3, 6], [4, 6], [5, 6], [4, 7]], "player": [5, 5]}
+  - {"text": "Out of the diamond", "warn": [[4, 4], [3, 5], [4, 5], [5, 5], [2, 6], [3, 6], [4, 6], [5, 6], [6, 6], [3, 7], [4, 7], [5, 7], [4, 8]], "player": [6, 5]}
+  - {"text": "Slam!", "hit": [[4, 4], [3, 5], [4, 5], [5, 5], [2, 6], [3, 6], [4, 6], [5, 6], [6, 6], [3, 7], [4, 7], [5, 7], [4, 8]], "shake": true}
+  - {"text": "Keep attacking"}
 ```
 
 ```mechanic
@@ -314,32 +332,37 @@ ticks:
   - {"text": "Back on her", "player": [5, 5]}
 ```
 
-**Boulders,** at 66% and 33% health. She knocks you back and rolls rows of boulders at you. Don't worry about racing through to hit her. Put your Ranged gear on, shoot the **cracked** boulder in each row and weave through the gaps. With a max hit of 25 or more, it breaks in one.
+**Boulders,** at 66% and 33% health. She knocks you back and rolls rows of boulders at you. Don't worry about racing through to hit her. Put your Ranged gear on, shoot the **cracked** boulder in each row and weave through the gaps. Each boulder is 3 tiles wide, so the gap is too. With a max hit of 25 or more, it breaks in one.
 
 ```mechanic
 name: boulders
-alt: Rows of five boulders roll at the player, one after another. One boulder in each row is cracked. The player stays at the back, shoots each cracked boulder and steps sideways into the gap it leaves.
+alt: Rows of five boulders roll at the player, side by side, each three tiles wide. There are five empty tiles between one row and the next. One boulder in each row is cracked. The player stays at the back, shoots each cracked boulder and stands in the gap it leaves.
 floor: stone
 count: false
-grid: [7, 9]
-props: {"b": {"icon": "petRock"}}
-boss: {"icon": "babi", "size": 5, "at": [1, -2], "cut": true}
-player: [3, 8]
+tile: 28
+grid: [15, 14]
+props: {"b": {"icon": "baBoulder", "size": 3, "slide": [0, 2]}, "c": {"icon": "baBoulderCracked", "size": 3, "slide": [0, 2]}}
+boss: {"icon": "babi", "size": 5, "at": [5, -3], "cut": true}
+player: [7, 12]
 ticks:
-  - {"text": "She knocks you back", "props": {"b": []}, "gaps": [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [0, 8], [6, 0], [6, 1], [6, 2], [6, 3], [6, 4], [6, 5], [6, 6], [6, 7], [6, 8]], "say": "*screams*"}
-  - {"text": "Shoot the cracked one", "props": {"b": [[1, 3], [2, 3], [3, 3], [4, 3], [5, 3]]}, "glow": [[4, 3]]}
-  - {"text": "Shoot the cracked one", "props": {"b": [[1, 4], [2, 4], [3, 4], [4, 4], [5, 4]]}, "glow": [[4, 4]]}
-  - {"text": "Step into the gap", "props": {"b": [[1, 5], [2, 5], [3, 5], [5, 5]]}, "hit": [[4, 5]], "smoke": true, "player": [4, 8]}
-  - {"text": "Shoot the cracked one", "props": {"b": [[1, 6], [2, 6], [3, 6], [5, 6], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3]]}, "glow": [[2, 3]]}
-  - {"text": "Shoot the cracked one", "props": {"b": [[1, 7], [2, 7], [3, 7], [5, 7], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4]]}, "glow": [[2, 4]]}
-  - {"text": "Step into the gap", "props": {"b": [[1, 8], [2, 8], [3, 8], [5, 8], [1, 5], [3, 5], [4, 5], [5, 5]]}, "hit": [[2, 5]], "smoke": true}
-  - {"text": "Shoot the cracked one", "props": {"b": [[1, 6], [3, 6], [4, 6], [5, 6], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3]]}, "glow": [[3, 3]], "player": [2, 8]}
-  - {"text": "Shoot the cracked one", "props": {"b": [[1, 7], [3, 7], [4, 7], [5, 7], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4]]}, "glow": [[3, 4]]}
-  - {"text": "Step into the gap", "props": {"b": [[1, 8], [3, 8], [4, 8], [5, 8], [1, 5], [2, 5], [4, 5], [5, 5]]}, "hit": [[3, 5]], "smoke": true}
-  - {"text": "Step into the gap", "props": {"b": [[1, 6], [2, 6], [4, 6], [5, 6]]}, "player": [3, 8]}
-  - {"text": "Step into the gap", "props": {"b": [[1, 7], [2, 7], [4, 7], [5, 7]]}}
-  - {"text": "Through the gap", "props": {"b": [[1, 8], [2, 8], [4, 8], [5, 8]]}}
-  - {"text": "All clear", "props": {"b": []}}
+  - {"text": "She knocks you back", "say": "*screams*", "props": {"b": [], "c": []}}
+  - {"text": "Shoot the cracked one", "props": {"b": [[0, -2], [3, -2], [6, -2], [12, -2]], "c": [[9, -2]]}}
+  - {"text": "Shoot the cracked one", "props": {"b": [[0, 0], [3, 0], [6, 0], [12, 0]], "c": [[9, 0]]}}
+  - {"text": "Shoot the cracked one", "props": {"b": [[0, 2], [3, 2], [6, 2], [12, 2]], "c": [[9, 2]]}}
+  - {"hit": [[10, 4], [9, 4], [11, 4], [10, 3], [10, 5]], "smoke": true, "text": "It breaks", "props": {"b": [[0, 4], [3, 4], [6, 4], [12, 4]], "c": []}}
+  - {"text": "Move into the gap", "props": {"b": [[0, 6], [3, 6], [6, 6], [12, 6], [0, -2], [3, -2], [9, -2], [12, -2]], "c": [[6, -2]]}, "player": [9, 12]}
+  - {"text": "Move into the gap", "props": {"b": [[0, 8], [3, 8], [6, 8], [12, 8], [0, 0], [3, 0], [9, 0], [12, 0]], "c": [[6, 0]]}, "player": [10, 12]}
+  - {"text": "Shoot the cracked one", "props": {"b": [[0, 10], [3, 10], [6, 10], [12, 10], [0, 2], [3, 2], [9, 2], [12, 2]], "c": [[6, 2]]}}
+  - {"hit": [[7, 4], [6, 4], [8, 4], [7, 3], [7, 5]], "smoke": true, "text": "It breaks", "props": {"b": [[0, 12], [3, 12], [6, 12], [12, 12], [0, 4], [3, 4], [9, 4], [12, 4]], "c": []}}
+  - {"text": "Stand in the gap", "props": {"b": [[0, 14], [3, 14], [6, 14], [12, 14], [0, 6], [3, 6], [9, 6], [12, 6], [0, -2], [6, -2], [9, -2], [12, -2]], "c": [[3, -2]]}}
+  - {"text": "Move into the gap", "props": {"b": [[0, 8], [3, 8], [9, 8], [12, 8], [0, 0], [6, 0], [9, 0], [12, 0]], "c": [[3, 0]]}, "player": [8, 12]}
+  - {"text": "Move into the gap", "props": {"b": [[0, 10], [3, 10], [9, 10], [12, 10], [0, 2], [6, 2], [9, 2], [12, 2]], "c": [[3, 2]]}, "player": [7, 12]}
+  - {"hit": [[4, 4], [3, 4], [5, 4], [4, 3], [4, 5]], "smoke": true, "text": "It breaks", "props": {"b": [[0, 12], [3, 12], [9, 12], [12, 12], [0, 4], [6, 4], [9, 4], [12, 4]], "c": []}}
+  - {"text": "Stand in the gap", "props": {"b": [[0, 14], [3, 14], [9, 14], [12, 14], [0, 6], [6, 6], [9, 6], [12, 6]], "c": []}}
+  - {"text": "Move into the gap", "props": {"b": [[0, 8], [6, 8], [9, 8], [12, 8]], "c": []}, "player": [5, 12]}
+  - {"text": "Move into the gap", "props": {"b": [[0, 10], [6, 10], [9, 10], [12, 10]], "c": []}, "player": [4, 12]}
+  - {"text": "Stand in the gap", "props": {"b": [[0, 12], [6, 12], [9, 12], [12, 12]], "c": []}}
+  - {"text": "All clear", "props": {"b": [[0, 14], [6, 14], [9, 14], [12, 14]], "c": []}}
 ```
 
 ### The Helpful Spirit
@@ -385,16 +408,16 @@ Heal up and put your Magic gear on. Start with Magic, then swap between Ranged a
 
 ```mechanic
 name: lightning-skull
-alt: A skull is about to land in the middle of a seven by seven area. The two tiles directly north, south, east and west of the middle are safe. The player runs to one of them before the lightning hits.
+alt: A red skull falls towards the middle of a seven by seven area. The two tiles directly north, south, east and west of the middle are safe. The player runs to one of them before the skull lands and the lightning hits.
 floor: stone
 count: false
 grid: [9, 9]
 boss: {"icon": "elidinisGuardian", "size": 5, "at": [2, 0]}
 player: [6, 6]
 ticks:
-  - {"text": "Skull shadow in the middle", "gone": true, "warn": [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [1, 2], [2, 2], [3, 2], [5, 2], [6, 2], [7, 2], [1, 3], [2, 3], [3, 3], [5, 3], [6, 3], [7, 3], [1, 4], [4, 4], [7, 4], [1, 5], [2, 5], [3, 5], [5, 5], [6, 5], [7, 5], [1, 6], [2, 6], [3, 6], [5, 6], [6, 6], [7, 6], [1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [7, 7]]}
-  - {"text": "These tiles are safe", "gone": true, "warn": [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [1, 2], [2, 2], [3, 2], [5, 2], [6, 2], [7, 2], [1, 3], [2, 3], [3, 3], [5, 3], [6, 3], [7, 3], [1, 4], [4, 4], [7, 4], [1, 5], [2, 5], [3, 5], [5, 5], [6, 5], [7, 5], [1, 6], [2, 6], [3, 6], [5, 6], [6, 6], [7, 6], [1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [7, 7]], "glow": [[4, 2], [4, 3], [4, 5], [4, 6], [2, 4], [3, 4], [5, 4], [6, 4]]}
-  - {"text": "Run to one", "gone": true, "player": [5, 4], "warn": [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [1, 2], [2, 2], [3, 2], [5, 2], [6, 2], [7, 2], [1, 3], [2, 3], [3, 3], [5, 3], [6, 3], [7, 3], [1, 4], [4, 4], [7, 4], [1, 5], [2, 5], [3, 5], [5, 5], [6, 5], [7, 5], [1, 6], [2, 6], [3, 6], [5, 6], [6, 6], [7, 6], [1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [7, 7]], "glow": [[4, 2], [4, 3], [4, 5], [4, 6], [2, 4], [3, 4], [5, 4], [6, 4]]}
+  - {"text": "A skull falls", "gone": true, "warn": [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [1, 2], [2, 2], [3, 2], [5, 2], [6, 2], [7, 2], [1, 3], [2, 3], [3, 3], [5, 3], [6, 3], [7, 3], [1, 4], [4, 4], [7, 4], [1, 5], [2, 5], [3, 5], [5, 5], [6, 5], [7, 5], [1, 6], [2, 6], [3, 6], [5, 6], [6, 6], [7, 6], [1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [7, 7]], "fall": {"icon": "redSkull", "at": [4, 4], "from": 0.0, "to": 0.33}}
+  - {"text": "These tiles are safe", "gone": true, "warn": [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [1, 2], [2, 2], [3, 2], [5, 2], [6, 2], [7, 2], [1, 3], [2, 3], [3, 3], [5, 3], [6, 3], [7, 3], [1, 4], [4, 4], [7, 4], [1, 5], [2, 5], [3, 5], [5, 5], [6, 5], [7, 5], [1, 6], [2, 6], [3, 6], [5, 6], [6, 6], [7, 6], [1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [7, 7]], "glow": [[4, 2], [4, 3], [4, 5], [4, 6], [2, 4], [3, 4], [5, 4], [6, 4]], "fall": {"icon": "redSkull", "at": [4, 4], "from": 0.33, "to": 0.67}}
+  - {"text": "Run to one", "gone": true, "player": [5, 4], "warn": [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [1, 2], [2, 2], [3, 2], [5, 2], [6, 2], [7, 2], [1, 3], [2, 3], [3, 3], [5, 3], [6, 3], [7, 3], [1, 4], [4, 4], [7, 4], [1, 5], [2, 5], [3, 5], [5, 5], [6, 5], [7, 5], [1, 6], [2, 6], [3, 6], [5, 6], [6, 6], [7, 6], [1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [7, 7]], "glow": [[4, 2], [4, 3], [4, 5], [4, 6], [2, 4], [3, 4], [5, 4], [6, 4]], "fall": {"icon": "redSkull", "at": [4, 4], "from": 0.67, "to": 1.0}}
   - {"text": "Lightning!", "gone": true, "hit": [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [1, 2], [2, 2], [3, 2], [5, 2], [6, 2], [7, 2], [1, 3], [2, 3], [3, 3], [5, 3], [6, 3], [7, 3], [1, 4], [4, 4], [7, 4], [1, 5], [2, 5], [3, 5], [5, 5], [6, 5], [7, 5], [1, 6], [2, 6], [3, 6], [5, 6], [6, 6], [7, 6], [1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [7, 7]]}
 ```
 
@@ -406,19 +429,19 @@ Heal up and keep your Ranged gear on. Prayer won't block the slams, so move your
 
 ```mechanic
 name: slams
-alt: The Warden slams the left side, then the right side, then both sides. The player stands on the right, then the left, then in the middle.
+alt: The Warden slams with its left hand as you look at it, then its right, then both. The hand moves from the base of the Warden to the top as the tiles on that side shake. The player stands on the right, then the left, then in the middle.
 floor: stone
 count: false
 grid: [9, 8]
 boss: {"icon": "tumekensGuardian", "size": 5, "at": [2, 0]}
 player: [4, 6]
 ticks:
-  - {"text": "Left slam: go right", "player": [5, 6], "warn": [[0, 5], [1, 5], [2, 5], [3, 5], [4, 5], [0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [0, 7], [1, 7], [2, 7], [3, 7], [4, 7]]}
-  - {"text": "Slam!", "hit": [[0, 5], [1, 5], [2, 5], [3, 5], [4, 5], [0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [0, 7], [1, 7], [2, 7], [3, 7], [4, 7]]}
-  - {"text": "Right slam: go left", "player": [3, 6], "warn": [[4, 5], [5, 5], [6, 5], [7, 5], [8, 5], [4, 6], [5, 6], [6, 6], [7, 6], [8, 6], [4, 7], [5, 7], [6, 7], [7, 7], [8, 7]]}
-  - {"text": "Slam!", "hit": [[4, 5], [5, 5], [6, 5], [7, 5], [8, 5], [4, 6], [5, 6], [6, 6], [7, 6], [8, 6], [4, 7], [5, 7], [6, 7], [7, 7], [8, 7]]}
-  - {"text": "Both sides: go middle", "player": [4, 6], "warn": [[0, 5], [1, 5], [2, 5], [3, 5], [0, 6], [1, 6], [2, 6], [3, 6], [0, 7], [1, 7], [2, 7], [3, 7], [5, 5], [6, 5], [7, 5], [8, 5], [5, 6], [6, 6], [7, 6], [8, 6], [5, 7], [6, 7], [7, 7], [8, 7]]}
-  - {"text": "Slam!", "hit": [[0, 5], [1, 5], [2, 5], [3, 5], [0, 6], [1, 6], [2, 6], [3, 6], [0, 7], [1, 7], [2, 7], [3, 7], [5, 5], [6, 5], [7, 5], [8, 5], [5, 6], [6, 6], [7, 6], [8, 6], [5, 7], [6, 7], [7, 7], [8, 7]]}
+  - {"text": "Left slam: go right", "player": [5, 6], "warn": [[0, 5], [1, 5], [2, 5], [3, 5], [4, 5], [0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [0, 7], [1, 7], [2, 7], [3, 7], [4, 7]], "hands": ["left"]}
+  - {"text": "Slam!", "hit": [[0, 5], [1, 5], [2, 5], [3, 5], [4, 5], [0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [0, 7], [1, 7], [2, 7], [3, 7], [4, 7]], "hands": ["left"], "shake": true}
+  - {"text": "Right slam: go left", "player": [3, 6], "warn": [[4, 5], [5, 5], [6, 5], [7, 5], [8, 5], [4, 6], [5, 6], [6, 6], [7, 6], [8, 6], [4, 7], [5, 7], [6, 7], [7, 7], [8, 7]], "hands": ["right"]}
+  - {"text": "Slam!", "hit": [[4, 5], [5, 5], [6, 5], [7, 5], [8, 5], [4, 6], [5, 6], [6, 6], [7, 6], [8, 6], [4, 7], [5, 7], [6, 7], [7, 7], [8, 7]], "hands": ["right"], "shake": true}
+  - {"text": "Both sides: go middle", "player": [4, 6], "warn": [[0, 5], [1, 5], [2, 5], [3, 5], [0, 6], [1, 6], [2, 6], [3, 6], [0, 7], [1, 7], [2, 7], [3, 7], [5, 5], [6, 5], [7, 5], [8, 5], [5, 6], [6, 6], [7, 6], [8, 6], [5, 7], [6, 7], [7, 7], [8, 7]], "hands": ["left", "right"]}
+  - {"text": "Slam!", "hit": [[0, 5], [1, 5], [2, 5], [3, 5], [0, 6], [1, 6], [2, 6], [3, 6], [0, 7], [1, 7], [2, 7], [3, 7], [5, 5], [6, 5], [7, 5], [8, 5], [5, 6], [6, 6], [7, 6], [8, 6], [5, 7], [6, 7], [7, 7], [8, 7]], "hands": ["left", "right"], "shake": true}
 ```
 
 Later on, more joins in:

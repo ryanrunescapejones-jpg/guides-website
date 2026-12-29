@@ -55,6 +55,8 @@ The UNDER CONSTRUCTION tape above the header is `src/construction.py`, the same 
 
 An `inventory` block draws the game's 28 slots, with a line per kind of item: `- [superRestore4, super restores, 5]` is the icon, the name and how many. It has to add up to 28.
 
+A `worn` block draws the equipment tab, with a line per slot: `head: [helmOfNeitiznot, Helm of Neitiznot]`.
+
 Raid guides can be 2,000 words, the others 1,500.
 
 ## Mechanic diagrams
@@ -85,5 +87,9 @@ Every attack that is dodged by moving gets a diagram, right under its heading. T
 - Bosses too big for the grid: `cut: true` in `boss` lets it hang over the edge, so `at` can be negative. `gone: true` on a tick hides it.
 - Scenery: `props: {rock: {icon: petRock, size: 1}}` at the top, then `props: {rock: [[4, 4]]}` on a tick. `poison` (green) and `gaps` (missing floor) take tiles. All three stay until changed.
 - `glow` marks tiles in yellow for one tick, such as the safe ones. `wave` marks blue tiles that hit, for one tick.
+- `shake: true` makes the `hit` tiles jump, for slams. `hands: [left]`, `[right]` or both adds the Warden's hands, on the same side as the tiles they hit.
+- `fall: {icon: redSkull, at: [4, 4], from: 0, to: 0.5}` drops something onto a tile, from the top (0) to the floor (1).
+- `marks: {red: [1, 1]}` at the top puts coloured squares on the floor (red, black, yellow, white). `lit: red` on a tick lights one up, and `hit` tiles take the colour of the nearest one.
+- Bigger fights: `tile: 28` at the top makes the tiles smaller, so the grid can be up to 15 wide. `slide: [0, 2]` in a prop rolls it 2 tiles down every tick.
 - Look up the boss's size, the tiles hit and the number of ticks. Players move one tile a tick walking and two running.
 - Preview with `python3 src/build.py --drafts`. It stops if the player is standing on a tile that gets hit.
