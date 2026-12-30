@@ -32,8 +32,7 @@ CATEGORIES = {
     'basics': ('Basics', 'Learn OSRS PvM', 'The basics of Old School RuneScape PvM, explained simply: prayers, movement, switching and more.', ['Common questions']),
 }
 SLOTS = ['head', 'cape', 'neck', 'ammo', 'weapon', 'body', 'shield', 'legs', 'hands', 'feet', 'ring']
-WORN = {'Weapon': ['weapon', 'ammo', 'shield'], 'Armour': ['head', 'body', 'legs', 'hands', 'feet'], 'Extras': ['cape', 'neck', 'ring']}    # rows under the equipment
-BAG = ['Melee switch', 'Ranged switch', 'Magic switch', 'Special weapons', 'Tools', 'Potions', 'Food', 'Runes and teleports']        # rows under the inventory, and the order of the slots
+BAG = ['Melee switch', 'Ranged switch', 'Magic switch', 'Special weapons', 'Tools', 'Potions', 'Food', 'Runes and teleports']        # what each item is for, in the order of the slots
 MAX_WORDS, RAID_WORDS = 1500, 2000   # past this a guide is an information dump. Split it in two.
 SEARCH_FROM = 6    # the home page shows a search box once there are this many guides
 day = lambda d: f'{d.day} {d:%B %Y}'
@@ -89,14 +88,12 @@ def read(path):
         gone = [i for i in [v[0] for v in on.values()] + [i[0] for i in items] if not os.path.exists(f'icons/{i}.png')]
         if gone: wrong.append('no icon called ' + ', '.join(gone))
         if wrong: bad.extend(wrong); return ''
-        slots = ''.join(f'<span class="{s}" title="{h(on[s][1])}">{png("emptySlot", 2)}{png(on[s][0], 2)}</span>' if s in on else f'<span class="{s}" title="Empty">{png(s + "Slot", 2)}</span>' for s in SLOTS)
-        cells = ''.join(f'<span title="{h(name)}">{png(i, 2)}</span>' * n for i, name, n in items) + '<span></span>' * (28 - total)
-        cap = lambda s: s[:1].upper() + s[1:]
-        key = lambda rows: '<table>' + ''.join(f'<tr><th scope="row">{k}</th><td>{h(cap(", ".join(v)))}</td></tr>' for k, v in rows if v) + '</table>'
-        wearing = [(k, [on[s][1] for s in ss if s in on]) for k, ss in WORN.items()]
-        carried = [(k, [f'{n} {name}' if n > 1 else name for _, name, n in bag.get(k, [])]) for k in BAG]
-        card = lambda name, cls, art, rows: f'<div class="panel"><p class="title rs">{name}</p><div class="{cls}" role="img" aria-label="{name}">{art}</div>{key(rows)}</div>'
-        return f'<figure class="loadout">{card("Equipment", "worn", slots, wearing)}{card("Inventory", "bag", cells, carried)}</figure>'
+        cap = lambda s: h(s[:1].upper() + s[1:])
+        tip = lambda name, group='': f'tabindex="-1" data-tip="{cap(name)}"' + (f' data-row="{group}"' if group else '')      # shown on mouse-over, or on a tap
+        slots = ''.join(f'<span class="{s}" {tip(on[s][1])}>{png("emptySlot", 2)}{png(on[s][0], 2)}</span>' if s in on else f'<span class="{s}">{png(s + "Slot", 2)}</span>' for s in SLOTS)
+        cells = ''.join(f'<span {tip(name, k)}>{png(i, 2)}</span>' * n for k in BAG for i, name, n in bag.get(k, [])) + '<span></span>' * (28 - total)
+        card = lambda name, cls, art, names: f'<div class="panel"><p class="title rs">{name}</p><div class="{cls}" role="img" aria-label="{name}: {h(", ".join(names))}">{art}</div></div>'
+        return f'<figure class="loadout">{card("Equipment", "worn", slots, [on[s][1] for s in SLOTS if s in on])}{card("Inventory", "bag", cells, [f"{n} x {name}" if n > 1 else name for _, name, n in items])}</figure>'
     body = re.sub(r'^```loadout\n(.*?)^```$', loadout, body, flags=re.M | re.S)
     limit = RAID_WORDS if g['category'] == 'raids' else MAX_WORDS
     words = len(re.sub(r'<figure.*?</figure>|[|#*\-]+|\{icon:\w+\}', ' ', body).split())

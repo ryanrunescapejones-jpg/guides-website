@@ -53,7 +53,7 @@ The UNDER CONSTRUCTION tape above the header is `src/construction.py`, the same 
 
 ## Example setups
 
-Gear is always shown with a `loadout` block, so every guide has the same two panels with the same rows of text under them. The build writes the text. Look in `guides/tombs-of-amascut.md` for a full one:
+Gear is always shown with a `loadout` block, so every guide has the same two panels. The gear isn't listed in text: each item's name shows on mouse-over, or on a tap. Look in `guides/tombs-of-amascut.md` for a full one:
 
     ```loadout
     wearing:
@@ -61,12 +61,12 @@ Gear is always shown with a `loadout` block, so every guide has the same two pan
       ammo: [rubyBoltsE5, ruby bolts (e)]
     inventory:
       Melee switch: [[arkanBlade, Arkan blade], [fireCape, fire cape]]
-      Potions: [[superRestore4, super restores, 5]]
+      Potions: [[superRestore4, super restore, 5]]
     ```
 
 - Each item is the icon, the name and, if there's more than one, how many. Names are lower case unless they're a proper name.
-- Slots left out of `wearing` show as empty: `head`, `cape`, `neck`, `ammo`, `weapon`, `body`, `shield`, `legs`, `hands`, `feet`, `ring`.
-- The inventory rows are fixed: Melee switch, Ranged switch, Magic switch, Special weapons, Tools, Potions, Food, Runes and teleports. Use the ones you need. It holds 28.
+- Never tell the reader to leave a slot empty. Say whatever they have is fine and show a good cheap option. The slots: `head`, `cape`, `neck`, `ammo`, `weapon`, `body`, `shield`, `legs`, `hands`, `feet`, `ring`.
+- Inventory items are grouped by what they're for, which shows under the name. The groups are fixed: Melee switch, Ranged switch, Magic switch, Special weapons, Tools, Potions, Food, Runes and teleports. Use the ones you need. It holds 28.
 
 Raid guides can be 2,000 words, the others 1,500.
 

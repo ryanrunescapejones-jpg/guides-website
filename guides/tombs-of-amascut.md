@@ -3,7 +3,7 @@ title: Tombs of Amascut (Entry Mode)
 seo_title: "ToA Entry Mode Guide OSRS – Tombs of Amascut for Learners"
 description: Your first OSRS raid, kept simple. This Tombs of Amascut entry mode guide covers a budget setup, all four puzzle rooms and bosses, and the Wardens.
 category: raids
-updated: 2026-12-29
+updated: 2026-12-30
 icon: tumekensGuardian
 intro: Are you a mid-game player looking for the best way to get into raiding in Old School RuneScape? Then this is the guide for you. We're sending entry mode with every invocation off. You don't need crazy gear or sweaty techniques, even if this is your first ever raid.
 glance:
@@ -42,6 +42,7 @@ sources:
   Arkan blade: https://oldschool.runescape.wiki/w/Arkan_blade
   Keris partisan: https://oldschool.runescape.wiki/w/Keris_partisan
   Mixed hide armour: https://oldschool.runescape.wiki/w/Mixed_hide_armour
+  Steel ring: https://oldschool.runescape.wiki/w/Steel_ring
   Bloodbark armour: https://oldschool.runescape.wiki/w/Bloodbark_armour
   Trident of the seas: https://oldschool.runescape.wiki/w/Trident_of_the_seas
   Adamant crossbow: https://oldschool.runescape.wiki/w/Adamant_crossbow
@@ -70,7 +71,7 @@ You're better off with fewer switches and more supplies. A good starting point i
 | Legs | {icon:mixedHideLegs} Mixed hide legs | {icon:mixedHideLegs} Mixed hide legs | {icon:bloodbarkLegs} Bloodbark legs |
 | Cape | {icon:fireCape} Fire cape | {icon:avasAccumulator} Ava's accumulator | {icon:zamorakCape} God cape |
 
-**Never take these off:** helm of Neitiznot, amulet of glory, Barrows gloves and mixed hide boots. You can leave the ring slot empty. A lightbearer goes absolutely crazy here if you can afford one.
+Your helm, amulet, gloves, boots and ring never come off, so whatever you have is fine. A **steel ring** is a good cheap option. A lightbearer goes absolutely crazy here if you can afford one.
 
 **What levels do I need?** Realistically you want 75+ in all combat stats.
 
@@ -78,7 +79,7 @@ The Arkan blade comes from The Final Dawn quest, and the special attack is absol
 
 ### Example setup
 
-This is the bare minimum I would advise. Walk in wearing your Ranged gear.
+This is the bare minimum I would advise. Walk in wearing your Ranged gear. Hover over an item to see what it is, or tap it on your phone.
 
 ```loadout
 wearing:
@@ -92,11 +93,12 @@ wearing:
   legs: [mixedHideLegs, mixed hide legs]
   hands: [barrowsGloves, Barrows gloves]
   feet: [mixedHideBoots, mixed hide boots]
+  ring: [steelRing, steel ring]
 inventory:
   Melee switch: [[arkanBlade, Arkan blade], [dragonDefender, dragon defender], [fireCape, fire cape]]
   Magic switch: [[tridentOfTheSeas, trident of the seas], [bookOfDarkness, book of darkness], [zamorakCape, god cape], [bloodbarkBody, bloodbark body], [bloodbarkLegs, bloodbark legs]]
   Special weapons: [[dragonDagger, dragon dagger], [kerisPartisan, Keris partisan]]
-  Potions: [[rangingPotion4, ranging potion], [superCombatPotion4, super combat potion], [sanfewSerum4, Sanfew serum], [superRestore4, super restores, 5], [saradominBrew4, Saradomin brews, 10]]
+  Potions: [[rangingPotion4, ranging potion], [superCombatPotion4, super combat potion], [sanfewSerum4, Sanfew serum], [superRestore4, super restore, 5], [saradominBrew4, Saradomin brew, 10]]
 ```
 
 - The **dragon dagger** is non-negotiable. You'll see why at the Wardens.
@@ -126,7 +128,7 @@ Do the four paths in any order. Beating a boss restores your health and prayer. 
 
 ```mechanic
 name: memory
-alt: Akkha disappears. The room is split into four, with a red, a black, a yellow and a white square in the centre. Red, black and yellow light up in that order. The player then stands in each of those quarters in the same order while the other three are hit.
+alt: Akkha disappears. The room is split into four, with a red, a black, a yellow and a white square in the centre. Red, black and yellow light up in that order. The player then steps onto each of those squares in the same order while the other three are hit.
 floor: stone
 count: false
 grid: [8, 8]
@@ -139,11 +141,11 @@ ticks:
   - {"text": "1st: red", "gone": true, "lit": "red"}
   - {"text": "2nd: black", "gone": true, "lit": "black"}
   - {"text": "3rd: yellow", "gone": true, "lit": "yellow"}
-  - {"text": "Stand in red", "gone": true}
+  - {"text": "Stand in red", "gone": true, "player": [3, 3]}
   - {"text": "Safe! Now black", "gone": true, "hit": [[4, 0], [5, 0], [6, 0], [7, 0], [4, 1], [5, 1], [6, 1], [7, 1], [4, 2], [5, 2], [6, 2], [7, 2], [4, 3], [5, 3], [6, 3], [7, 3], [4, 4], [5, 4], [6, 4], [7, 4], [4, 5], [5, 5], [6, 5], [7, 5], [4, 6], [5, 6], [6, 6], [7, 6], [4, 7], [5, 7], [6, 7], [7, 7], [0, 4], [1, 4], [2, 4], [3, 4], [0, 5], [1, 5], [2, 5], [3, 5], [0, 6], [1, 6], [2, 6], [3, 6], [0, 7], [1, 7], [2, 7], [3, 7]]}
-  - {"text": "Stand in black", "gone": true, "player": [4, 2]}
+  - {"text": "Stand in black", "gone": true, "player": [4, 3]}
   - {"text": "Safe! Now yellow", "gone": true, "hit": [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [3, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 4], [5, 4], [6, 4], [7, 4], [4, 5], [5, 5], [6, 5], [7, 5], [4, 6], [5, 6], [6, 6], [7, 6], [4, 7], [5, 7], [6, 7], [7, 7], [0, 4], [1, 4], [2, 4], [3, 4], [0, 5], [1, 5], [2, 5], [3, 5], [0, 6], [1, 6], [2, 6], [3, 6], [0, 7], [1, 7], [2, 7], [3, 7]]}
-  - {"text": "Stand in yellow", "gone": true, "player": [5, 4]}
+  - {"text": "Stand in yellow", "gone": true, "player": [4, 4]}
   - {"text": "Safe!", "gone": true, "hit": [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [3, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 0], [5, 0], [6, 0], [7, 0], [4, 1], [5, 1], [6, 1], [7, 1], [4, 2], [5, 2], [6, 2], [7, 2], [4, 3], [5, 3], [6, 3], [7, 3], [0, 4], [1, 4], [2, 4], [3, 4], [0, 5], [1, 5], [2, 5], [3, 5], [0, 6], [1, 6], [2, 6], [3, 6], [0, 7], [1, 7], [2, 7], [3, 7]]}
 ```
 
